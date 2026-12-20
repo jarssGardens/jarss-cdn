@@ -1196,6 +1196,54 @@ try {
       '<p class="jh-qnote">' + (en ? "Tell us about your space on WhatsApp and we'll send a tailored quote." : "تواصل معنا على واتساب، ونرسل لك عرض سعر يناسب مساحتك واحتياجك.") + "</p>";
     area.insertBefore(box, area.firstChild);
   }
+  /* ===== منتجات عليها شارة «اطلب عرض سعر» (مثل شجرة الزيتون): زر واتساب بدل «أعلمني عند التوفر» و«غير متوفر» ===== */
+  var QB_SLUGS = ["olive-tree"];
+  var QB_RE = /^\s*(اطلب عرض سعر|Request a quote|Request quote)\s*$/i;
+  function qbMsg(name, en) {
+    return en ? "Hello, I would like a quotation for " + name + ".\nSize: ...\nQuantity: ...\nLocation: ..."
+              : "السلام عليكم، أبي عرض سعر " + name + ".\nالحجم: ...\nالكمية: ...\nالموقع: ...";
+  }
+  function qbHasBadge(root) {
+    return [].some.call(root.querySelectorAll("span,div,p,small,b,strong"), function (e) {
+      return !e.closest(".jh-qbox,.jh-qbbox,.jh-qcbtn,.jh-qbtn") && e.children.length === 0 && QB_RE.test(e.textContent);
+    });
+  }
+  function qbCss() {
+    if (document.getElementById("jh-qb-css")) return;
+    var st = document.createElement("style"); st.id = "jh-qb-css";
+    st.textContent = ".jh-qbh{display:none!important}" +
+      ".jh-qbbox{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}" +
+      ".jh-qbbox .jh-qbtn{width:100%}" +
+      ".jh-qbbox .jh-qnote{text-align:center}";
+    document.head.appendChild(st);
+  }
+  function quoteBadgeProduct() {
+    var m = location.pathname.match(/\/products\/([^\/?#]+)/); if (!m) return;
+    var form = document.getElementById("product-form"), head = document.getElementById("header");
+    var scope = document.querySelector("main") || document.body;
+    var slug = decodeURIComponent(m[1]);
+    if (QB_SLUGS.indexOf(slug) < 0 && !qbHasBadge(head || scope)) return;
+    if (!form) return;
+    quoteCss(); qbCss(); document.documentElement.classList.add("jh-qb");
+    var en = qEn(), name = ((document.querySelector("#header h1") || document.querySelector("h1") || {}).textContent || "").trim();
+    var zones = [form, head, document.getElementById("sticky-cta")].filter(Boolean);
+    zones.forEach(function (z) {
+      [].forEach.call(z.querySelectorAll("button,a,span,p,div,small"), function (e) {
+        if (e.closest(".jh-qbbox")) return;
+        var t = (e.textContent || "").trim();
+        if (/^(button|a)$/i.test(e.tagName) && /أعلمني|أبلغني|Notify me|Notify when/i.test(t)) { e.classList.add("jh-qbh"); return; }
+        if (e.children.length === 0 && t.length < 30 && /^(غير متوفر|غير متاح|نفدت الكمية|نفد من المخزون|Out of stock|Sold out|Unavailable)$/i.test(t)) e.classList.add("jh-qbh");
+      });
+      [].forEach.call(z.querySelectorAll("input[type=email],input[type=tel]"), function (i) { var w = i.closest("form:not(#product-form),div"); if (w && w !== form && w.querySelectorAll("input").length <= 2 && /أعلمني|توفر|Notify/i.test(w.textContent)) w.classList.add("jh-qbh"); });
+    });
+    var sc = document.getElementById("sticky-cta"); if (sc) sc.classList.add("jh-qbh");
+    if (form.querySelector(".jh-qbbox")) return;
+    var box = document.createElement("div"); box.className = "jh-qbbox";
+    box.innerHTML = '<a class="jh-qbtn" target="_blank" rel="noopener" href="https://wa.me/' + QWA + "?text=" + encodeURIComponent(qbMsg(name, en)) + '">' + WA_IC + (en ? "Request a quote on WhatsApp" : "اطلب عرض سعر عبر واتساب") + "</a>" +
+      '<p class="jh-qnote">' + (en ? "Prices depend on size, age and quantity. Send us your requirements and we'll quote you." : "السعر حسب الحجم والعمر والكمية. أرسل لنا طلبك ونرسل لك عرض السعر.") + "</p>";
+    var area = form.querySelector(".flex.flex-col.gap-3.pt-2");
+    if (area) area.insertBefore(box, area.firstChild); else form.appendChild(box);
+  }
   function quoteCards() {
     var cards = document.querySelectorAll("[data-product-card]:not(.jh-qc-done)");
     if (!cards.length) return;
@@ -1205,7 +1253,20 @@ try {
       if (!pr) return;
       if (!pr.textContent.trim()) return;
       c.classList.add("jh-qc-done");
-      if (!isZero(pr.textContent)) return;
+      if (!isZero(pr.textContent)) {
+        if (!qbHasBadge(c)) return;
+        quoteCss(); qbCss();
+        c.querySelectorAll("span,div,p,small").forEach(function (b) { var t = b.textContent.trim(); if (b.children.length === 0 && t.length < 30 && /^(غير متوفر|نفدت الكمية|Out of stock|Sold out)$/i.test(t)) b.classList.add("jh-qbh"); });
+        var nb = [].filter.call(c.querySelectorAll("button"), function (b) { return /أعلمني|Notify/i.test(b.textContent); });
+        nb.forEach(function (b) { b.classList.add("jh-qbh"); });
+        if (!c.querySelector(".jh-qcbtn")) {
+          var q = document.createElement("a"); q.className = "jh-qcbtn"; q.target = "_blank"; q.rel = "noopener";
+          q.href = "https://wa.me/" + QWA + "?text=" + encodeURIComponent(qbMsg(((c.querySelector("h3") || {}).textContent || "").trim(), en));
+          q.innerHTML = WA_IC + (en ? "Request a quote" : "اطلب عرض سعر");
+          if (nb[0] && nb[0].parentNode) nb[0].parentNode.insertBefore(q, nb[0]); else body.appendChild(q);
+        }
+        return;
+      }
       quoteCss(); c.classList.add("jh-qc");
       pr.innerHTML = '<span class="jh-qtag">' + (en ? "Price on request" : "السعر حسب الطلب") + "</span>";
       c.querySelectorAll(".absolute span, .absolute div").forEach(function (b) { if (/غير متوفر|نفد|Out of stock|Sold out/i.test(b.textContent) && b.textContent.length < 30) b.classList.add("jh-qhide"); });
@@ -1222,8 +1283,8 @@ try {
   }
   onReady(function () {
     try {
-      quoteProduct(); quoteCards();
-      var k = 0, iv = setInterval(function () { try { quoteProduct(); quoteCards(); } catch (e) {} if (++k > 10) clearInterval(iv); }, 600);
+      quoteProduct(); quoteBadgeProduct(); quoteCards();
+      var k = 0, iv = setInterval(function () { try { quoteProduct(); quoteBadgeProduct(); quoteCards(); } catch (e) {} if (++k > 10) clearInterval(iv); }, 600);
       if (window.MutationObserver) { var mt; new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(function () { try { quoteCards(); } catch (e) {} }, 250); }).observe(document.body, { childList: true, subtree: true }); }
     } catch (e) {}
   });
