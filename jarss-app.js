@@ -2441,7 +2441,7 @@ try {
     '</g></svg>');
 
   var CSS = [
-    "html.jp-biz #jarss-biz>:not(.jb-keep){display:none!important}html.jp-biz #jarss-biz{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}html.jp-biz main>section.jp-host{display:block!important}#jp .jpq-h{margin-top:22px}html.jp-on #jh-nl{display:none!important}html.jp-biz #jp .ey{letter-spacing:0;font-size:13.5px;font-weight:600;gap:14px}html.jp-biz #jp .ey:after{display:none}html.jp-biz #jp .ey:before{content:'';flex:0 0 34px;height:1px;background:currentColor;opacity:.7}html.jp-biz #jp .tb .tk{letter-spacing:0;font-size:13px;font-weight:600}html.jp-biz #jp .vl .vg i.ic{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;border:1px solid rgba(176,138,69,.45);color:#B08A45}html.jp-biz #jp .vl .vg i.ic svg{width:22px;height:22px;stroke-width:1.4}html.jp-biz #jp .pil .n{font-family:'Montserrat',sans-serif;font-style:normal;font-weight:500;font-size:22px}html.jp-biz #jp .cv .in{grid-template-columns:1fr}#jp .bq{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}#jp .bq a{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-size:15px;font-weight:500}#jp .bq .p{background:var(--ink);color:var(--pap)}#jp .bq .s{border:1px solid rgba(140,106,47,.5);color:var(--txt)}html.jp-biz #jp.en .ey,html.jp-biz #jp.en .tb .tk{letter-spacing:.16em}#jz-quote[dir=ltr],#jz-quote[dir=ltr] *{text-align:left!important}#jz-quote[dir=ltr] select{background-position:right 14px center!important}html.jp-biz #jp .vl .vg{align-items:stretch}html.jp-biz #jp .vl .vg div{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:26px 16px 24px}html.jp-biz #jp .vl .vg h3{font-size:clamp(19px,1.7vw,23px);line-height:1.45;min-height:2.9em;display:flex;align-items:center;justify-content:center;margin:2px 0 8px}html.jp-biz #jp .vl .vg p{max-width:230px;line-height:1.75}#jp .tb{background:var(--ink);padding:clamp(40px,6vw,72px) 0}#jp .tbi{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:clamp(28px,4vw,44px);border:1px solid rgba(200,169,106,.35);border-radius:6px;background:radial-gradient(120% 140% at 100% 0,rgba(200,169,106,.10),transparent 60%)}#jp .tbi>div{flex:1 1 380px}#jp .tb .tk{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--gold)}#jp .tb h2{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.25;color:var(--pap);margin-top:10px}#jp .tb h2 i{font-style:normal;color:var(--gold2)}#jp .tb p{color:var(--mist);font-size:15px;line-height:1.9;margin-top:12px;max-width:620px}#jp .tbb{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--gold2);color:var(--ink)!important;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .3s}#jp .tbb:hover{transform:translateY(-2px)}#jp .tbb svg{width:18px;height:18px}#jp .jpq-h #jz-quote{margin:0!important}",
+    "html.jp-biz #jarss-biz>:not(.jb-keep){display:none!important}html.jp-biz #jarss-biz{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}html.jp-biz main>section.jp-host{display:block!important}#jp .jpq-h{margin-top:22px}html.jp-on #jh-nl{display:none!important}html.jp-biz #jp .ey{letter-spacing:0;font-size:13.5px;font-weight:600;gap:14px}html.jp-biz #jp .ey:after{display:none}html.jp-biz #jp .ey:before{content:'';flex:0 0 34px;height:1px;background:currentColor;opacity:.7}html.jp-biz #jp .tb .tk{letter-spacing:0;font-size:13px;font-weight:600}html.jp-biz #jp .vl .vg i.ic{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;border:1px solid rgba(176,138,69,.45);color:#B08A45}html.jp-biz #jp .vl .vg i.ic svg{width:22px;height:22px;stroke-width:1.4}html.jp-biz #jp .pil .n{font-family:'Montserrat',sans-serif;font-style:normal;font-weight:500;font-size:22px}html.jp-biz #jp .cv .in{grid-template-columns:1fr}#jp .qf{display:grid;gap:clamp(28px,5vw,64px);align-items:start}@media(min-width:900px){#jp .qf{grid-template-columns:.85fr 1.15fr}#jp .qf-in{position:sticky;top:110px}}#jp .qf-wa{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:500;color:var(--txt);border-bottom:1px solid rgba(140,106,47,.5);padding-bottom:4px}#jp .qf-wa svg{width:18px;height:18px}#jp .qf-f{background:#FBF8F1;border:1px solid rgba(140,106,47,.22);border-radius:8px;padding:clamp(22px,3.5vw,38px);display:grid;gap:18px;box-shadow:0 30px 60px -40px rgba(11,23,17,.35)}#jp .qf-r{display:grid;gap:18px}@media(min-width:640px){#jp .qf-r{grid-template-columns:1fr 1fr}}#jp .qf-f label{display:grid;gap:8px}#jp .qf-f label>span,#jp .qf-f legend{font-size:13.5px;font-weight:600;color:var(--txt)}#jp .qf-f em{font-style:normal;font-weight:400;color:#8A8F86;font-size:12.5px}#jp .qf-f input:not([type=radio]):not([type=checkbox]),#jp .qf-f textarea{width:100%;font:inherit;font-size:15px;color:var(--txt);background:#fff;border:1px solid #DDD5C4;border-radius:6px;padding:13px 14px;outline:0;transition:border-color .2s,box-shadow .2s}#jp .qf-f input:focus,#jp .qf-f textarea:focus{border-color:#8C6A2F;box-shadow:0 0 0 3px rgba(200,169,106,.22)}#jp .qf-f textarea{resize:vertical;min-height:92px}#jp .qf-f fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}#jp .qf-c{display:flex;flex-wrap:wrap;gap:8px}#jp .qf-c label{display:block;cursor:pointer}#jp .qf-c input{position:absolute;opacity:0;pointer-events:none}#jp .qf-c span{display:inline-block;padding:10px 16px;border:1px solid #DDD5C4;border-radius:999px;background:#fff;font-size:14px;color:var(--txt);transition:all .2s}#jp .qf-c input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--pap)}#jp .qf-c input:focus-visible+span{box-shadow:0 0 0 3px rgba(200,169,106,.35)}#jp .qf-f .bad input,#jp .qf-f .bad textarea,#jp .qf-f fieldset.bad .qf-c span{border-color:#A8432F}#jp .qf-ok{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:10px!important}#jp .qf-ok input{margin-top:3px;width:18px;height:18px;accent-color:#135029;flex:none}#jp .qf-ok span{font-size:13px!important;font-weight:400!important;color:#5E6A5F!important;line-height:1.7}#jp .qf-ok a{text-decoration:underline}#jp .qf-ok.bad span{color:#A8432F!important}#jp .qf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#jp .qf-er{color:#A8432F;font-size:13.5px;min-height:0;margin:0}#jp .qf-er:empty{display:none}#jp .qf-er a{text-decoration:underline;font-weight:600}#jp .qf-f button{font:inherit;font-size:16px;font-weight:600;padding:16px 24px;border:0;border-radius:999px;background:var(--ink);color:var(--pap);cursor:pointer;transition:transform .2s,opacity .2s}#jp .qf-f button:hover{transform:translateY(-1px)}#jp .qf-f button:disabled{opacity:.6;cursor:wait}#jp .qf-f.sent>*:not(.qf-dn){display:none}#jp .qf-dn{margin:0;font-size:15px;line-height:1.9;color:var(--txt);text-align:center;padding:20px 0}#jp .qf-dn b{display:block;font-family:'Noto Naskh Arabic',serif;font-size:24px;color:#135029;margin-bottom:6px}#jp.en .qf-dn b{font-family:'Cormorant Garamond',serif;font-size:28px}#jp .bq{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}#jp .bq a{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-size:15px;font-weight:500}#jp .bq .p{background:var(--ink);color:var(--pap)}#jp .bq .s{border:1px solid rgba(140,106,47,.5);color:var(--txt)}html.jp-biz #jp.en .ey,html.jp-biz #jp.en .tb .tk{letter-spacing:.16em}#jz-quote[dir=ltr],#jz-quote[dir=ltr] *{text-align:left!important}#jz-quote[dir=ltr] select{background-position:right 14px center!important}html.jp-biz #jp .vl .vg{align-items:stretch}html.jp-biz #jp .vl .vg div{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:26px 16px 24px}html.jp-biz #jp .vl .vg h3{font-size:clamp(19px,1.7vw,23px);line-height:1.45;min-height:2.9em;display:flex;align-items:center;justify-content:center;margin:2px 0 8px}html.jp-biz #jp .vl .vg p{max-width:230px;line-height:1.75}#jp .tb{background:var(--ink);padding:clamp(40px,6vw,72px) 0}#jp .tbi{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:clamp(28px,4vw,44px);border:1px solid rgba(200,169,106,.35);border-radius:6px;background:radial-gradient(120% 140% at 100% 0,rgba(200,169,106,.10),transparent 60%)}#jp .tbi>div{flex:1 1 380px}#jp .tb .tk{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--gold)}#jp .tb h2{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.25;color:var(--pap);margin-top:10px}#jp .tb h2 i{font-style:normal;color:var(--gold2)}#jp .tb p{color:var(--mist);font-size:15px;line-height:1.9;margin-top:12px;max-width:620px}#jp .tbb{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--gold2);color:var(--ink)!important;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .3s}#jp .tbb:hover{transform:translateY(-2px)}#jp .tbb svg{width:18px;height:18px}#jp .jpq-h #jz-quote{margin:0!important}",
     "@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');",
     "html.jp-on body{background:#0B1711!important;padding-bottom:0!important}",
     "html.jp-on body>header,html.jp-on header.bg-secondary,html.jp-on body>footer,html.jp-on footer,html.jp-on #jarss-bottom-nav,html.jp-on #jarss-whatsapp-button,html.jp-on #jarss-business-contact,html.jp-on #jarss-contact-sheet,html.jp-on :not(html):not(body):has(+ header){display:none!important}",
@@ -2665,6 +2665,47 @@ try {
       qTr(root); busy = false;
     }).observe(root, { childList: true, subtree: true, characterData: true });
   }
+
+  function qfInit() {
+    var f = document.getElementById("jp-qf"); if (!f) return;
+    var E = LANG === "en", t0 = Date.now(), er = document.getElementById("jp-qer"), bt = document.getElementById("jp-qs"), dn = document.getElementById("jp-qdn");
+    var EP = "https://script.google.com/macros/s/AKfycbyhAkv3J2J5y52ocJUT1OUxr9fqzUBqhNqy3wHOfEGuK4MnR776RDotLqqFumBXWbTz/exec";
+    function T(a, e) { return E ? e : a; }
+    function wa(m) { return "https://wa.me/966555680472?text=" + encodeURIComponent(m); }
+    f.addEventListener("input", function (e) { var l = e.target.closest("label"); if (l) l.classList.remove("bad"); er.textContent = ""; });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); er.textContent = "";
+      if (f.website.value) return;
+      var v = function (n) { return (f[n] && f[n].value || "").trim(); };
+      var ph = v("phone").replace(/[\s-]/g, "").replace(/^\+?966/, "0").replace(/^5/, "05");
+      var type = (f.querySelector('[name="type"]:checked') || {}).value || "";
+      var bad = [];
+      if (!v("name")) bad.push(["name", T("اكتب الاسم", "Enter your name")]);
+      if (!/^05\d{8}$/.test(ph)) bad.push(["phone", T("رقم الجوال غير صحيح", "Enter a valid Saudi mobile")]);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) bad.push(["email", T("البريد الإلكتروني غير صحيح", "Enter a valid email")]);
+      if (!type) bad.push(["type", T("اختر نوع المشروع", "Choose a project type")]);
+      if (!v("city")) bad.push(["city", T("اكتب موقع المشروع", "Enter the project location")]);
+      if (!f.consent.checked) bad.push(["consent", T("وافق على التواصل لإرسال الطلب", "Please agree to be contacted")]);
+      if (bad.length) {
+        bad.forEach(function (b) { var el = f.querySelector('[name="' + b[0] + '"]'); var l = el && (el.closest("fieldset") || el.closest("label")); if (l) l.classList.add("bad"); });
+        er.textContent = bad[0][1]; var fe = f.querySelector('[name="' + bad[0][0] + '"]'); if (fe) fe.focus(); return;
+      }
+      var svc = [].map.call(f.querySelectorAll('[name="svc"]:checked'), function (x) { return x.value; }).join("، ");
+      var msg = "طلب عرض سعر من صفحة الشركات\nالاسم: " + v("name") + (v("company") ? "\nالجهة: " + v("company") : "") + "\nالجوال: " + ph + "\nالبريد: " + v("email") + "\nنوع المشروع: " + type + "\nالموقع: " + v("city") + (svc ? "\nالخدمات: " + svc : "") + (v("message") ? "\nنبذة: " + v("message") : "");
+      var city = v("city").split(/[،,]/), body = new URLSearchParams();
+      [["name", v("name")], ["company", v("company")], ["phone", ph], ["email", v("email")], ["type", type], ["city", city[0].trim()], ["district", city.slice(1).join("،").trim()], ["services", svc], ["message", v("message")], ["contact_method", "واتساب"], ["consent", "نعم"], ["elapsed", String(Date.now() - t0)], ["page", location.href.split("#")[0]], ["source", E ? "صفحة الشركات (EN)" : "صفحة الشركات"]].forEach(function (p) { body.append(p[0], p[1]); });
+      bt.disabled = true; bt.textContent = T("جارٍ الإرسال...", "Sending...");
+      fetch(EP, { method: "POST", body: body }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        if (!j || !j.ok) throw 0;
+        f.classList.add("sent"); dn.hidden = false;
+        dn.innerHTML = "<b>" + T("وصلنا طلبك، شكرًا لك", "Thank you, we received your request") + "</b>" + T("رقم الطلب ", "Request number ") + j.id + T(". نتواصل معك خلال 3 أيام عمل، وأرسلنا لك بريد تأكيد.", ". We will contact you within 3 working days and have emailed you a confirmation.");
+        dn.scrollIntoView({ behavior: "smooth", block: "center" });
+      }).catch(function () {
+        er.innerHTML = T("تعذر الإرسال الآن. ", "We couldn't send it right now. ") + '<a href="' + wa(msg) + '" target="_blank" rel="noopener">' + T("أرسل الطلب عبر واتساب", "Send it on WhatsApp") + "</a>";
+        bt.disabled = false; bt.textContent = T("أرسل الطلب", "Send request");
+      });
+    });
+  }
   var CHB = [["01", "لمن نعمل"], ["02", "القطاعات"], ["03", "الخدمات"], ["04", "منهجية العمل"], ["05", "الأرقام"], ["06", "من أعمالنا"], ["07", "طلب عرض سعر"], ["08", "التواصل"]];
   function htmlBiz() {
     var E = LANG === "en";
@@ -2735,7 +2776,31 @@ try {
         '<div class="w"><div class="rhint">' + L("اسحب لمشاهدة المزيد", "Swipe to see more") + '<i><b id="jp-rb"></b></i></div></div></section>' +
 
       '<section class="pg pap grain jpq" id="jp-07"><div class="w">' +
-        '<div class="jpq-h" id="jp-qh"></div>' +
+        '<div class="qf">' +
+          '<div class="qf-in rv"><div class="ey">' + L("طلب عرض سعر", "Request a quote") + '</div>' +
+            '<h2 class="tt">' + L("حدّثنا عن<br><i>مشروعك</i>", "Tell us about<br><i>your project</i>") + '</h2>' +
+            '<p class="mut" style="margin-top:16px">' + L("أقل من دقيقة. نراجع طلبك بأنفسنا ونتواصل معك خلال 3 أيام عمل لترتيب التفاصيل.", "Under a minute. We review every request ourselves and contact you within 3 working days.") + '</p>' +
+            '<a class="qf-wa" href="' + WA + '?text=' + encodeURIComponent(L("السلام عليكم، أرغب في عرض سعر لمشروع.", "Hello, we would like a quotation for a project.")) + '" target="_blank" rel="noopener">' + I.wa + L("تفضّل واتساب؟ راسلنا مباشرة", "Prefer WhatsApp? Message us") + '</a></div>' +
+          '<form class="qf-f rv" id="jp-qf" novalidate>' +
+            '<div class="qf-r"><label><span>' + L("الاسم", "Name") + '</span><input name="name" autocomplete="name" required></label>' +
+              '<label><span>' + L("الشركة أو الجهة", "Company") + ' <em>' + L("اختياري", "optional") + '</em></span><input name="company" autocomplete="organization"></label></div>' +
+            '<div class="qf-r"><label><span>' + L("رقم الجوال", "Mobile") + '</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" required></label>' +
+              '<label><span>' + L("البريد الإلكتروني", "Email") + '</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" dir="ltr" required></label></div>' +
+            '<fieldset><legend>' + L("نوع المشروع", "Project type") + '</legend><div class="qf-c">' +
+              [["فيلا أو منزل","Villa or home"],["مشروع تجاري","Commercial"],["مطور عقاري","Real estate developer"],["مقاول (توريد أو تنفيذ من الباطن)","Contractor"],["أخرى","Other"]].map(function (o, i) { return '<label><input type="radio" name="type" value="' + o[0] + '"' + (i ? "" : " required") + '><span>' + L(o[0].replace(" (توريد أو تنفيذ من الباطن)", ""), o[1]) + '</span></label>'; }).join("") +
+            '</div></fieldset>' +
+            '<fieldset><legend>' + L("وش تحتاج؟", "What do you need?") + ' <em>' + L("اختر ما يناسب", "select any") + '</em></legend><div class="qf-c">' +
+              [["تنسيق","Landscaping"],["توريد نباتات وأشجار","Plant & tree supply"],["أنظمة ري","Irrigation"],["صيانة","Maintenance"]].map(function (o) { return '<label><input type="checkbox" name="svc" value="' + o[0] + '"><span>' + L(o[0], o[1]) + '</span></label>'; }).join("") +
+            '</div></fieldset>' +
+            '<label><span>' + L("موقع المشروع", "Project location") + '</span><input name="city" placeholder="' + L("المدينة والحي، مثال: الرياض، الملقا", "City and district, e.g. Riyadh, Al Malqa") + '" required></label>' +
+            '<label><span>' + L("نبذة عن المشروع", "About the project") + ' <em>' + L("اختياري", "optional") + '</em></span><textarea name="message" rows="3" placeholder="' + L("المساحة التقريبية، الموعد المتوقع، أي تفاصيل تهمك", "Approximate area, timing, anything that matters to you") + '"></textarea></label>' +
+            '<input class="qf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+            '<label class="qf-ok"><input type="checkbox" name="consent" required><span>' + L('أوافق على التواصل معي بخصوص هذا الطلب، وفق <a href="/pages/privacy-policy" target="_blank">سياسة الخصوصية</a>.', 'I agree to be contacted about this request, per the <a href="/pages/privacy-policy" target="_blank">privacy policy</a>.') + '</span></label>' +
+            '<p class="qf-er" id="jp-qer" role="alert"></p>' +
+            '<button type="submit" id="jp-qs">' + L("أرسل الطلب", "Send request") + '</button>' +
+            '<p class="qf-dn" id="jp-qdn" role="status" hidden></p>' +
+          '</form>' +
+        '</div>' +
       "</div></section>" +
 
       '<section class="pg ct" id="jp-08"><div class="w">' +
@@ -2839,7 +2904,7 @@ try {
     var main = document.querySelector("main");
     if (!main || !document.head) return false;
     var bizEl = BIZ ? document.getElementById("jarss-biz") : null;
-    if (BIZ && (!bizEl || !document.getElementById("jz-quote"))) return false;
+
     var st = document.createElement("style"); st.id = "jp-css"; st.textContent = CSS; document.head.appendChild(st);
     var sec = document.createElement("section"); sec.className = "jp-host";
     var root = document.createElement("div"); root.id = "jp"; root.innerHTML = html();
@@ -2849,8 +2914,7 @@ try {
       document.documentElement.classList.remove("jb-on");
       ["jb-bar", "jb-prog"].forEach(function (id) { var e = document.getElementById(id); if (e) e.parentNode.removeChild(e); });
       ["jz-quote", "jz-modal"].forEach(function (id) { var k = document.getElementById(id); if (!k || !bizEl) return; while (k.parentElement && k.parentElement !== bizEl) k = k.parentElement; if (k.parentElement === bizEl) k.classList.add("jb-keep"); });
-      if (bizEl && document.getElementById("jp-qh")) document.getElementById("jp-qh").appendChild(bizEl);
-      if (LANG === "en") { var qq = document.getElementById("jz-quote"); if (qq) { qq.setAttribute("dir", "ltr"); qq.setAttribute("lang", "en"); qTr(qq); var cty = qq.querySelector('[name="city"]'); if (cty && cty.value === "الرياض") cty.value = "Riyadh"; qWatch(qq); } }
+      qfInit();
       document.title = LANG === "en" ? "Business & Projects | JARSS Gardens" : "خدمات الشركات والمشاريع | حدائق جارسس";
       if (location.hash === "#jz-quote") setTimeout(function () { var q = document.getElementById("jp-07"); if (q) q.scrollIntoView(); }, 300);
     }
