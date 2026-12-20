@@ -2759,8 +2759,8 @@ try {
 
       '<section class="pg id" id="jp-04"><div class="w">' +
         '<div class="ey rv">' + L("منهجية العمل", "How we work") + '</div>' +
-        '<h2 class="tt rv">' + L("ثلاث خطوات،<br><i>ولا مفاجآت</i>", "Three steps,<br><i>no surprises</i>") + '</h2>' +
-        '<p class="sub rv">' + L("قبل أن نبدأ، تعرفون بالضبط ماذا ستستلمون، ومتى، وبكم.", "Before we start, you know exactly what you will receive, when, and at what cost.") + '</p>' +
+        '<h2 class="tt rv">' + L("منهجية واضحة<br><i>من الزيارة إلى التسليم</i>", "A clear process<br><i>from site visit to handover</i>") + '</h2>' +
+        '<p class="sub rv">' + L("قبل بدء العمل، يكون نطاق المشروع وتكلفته وجدوله الزمني واضحًا ومعتمدًا منكم.", "Before work begins, the scope, cost and timeline are clearly defined and approved by you.") + '</p>' +
         '<ol class="pil">' + STEPS.map(function (v, i) { return '<li class="rv"><span class="n">' + (i + 1) + '</span><h3>' + v[0] + '</h3><p>' + v[1] + '</p></li>'; }).join("") + "</ol>" +
       "</div></section>" +
 
