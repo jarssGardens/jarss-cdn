@@ -3204,7 +3204,52 @@ try {
     main.appendChild(d);
   }
 
+
+  /* ===== تطبيق ويب: أيقونة الشاشة الرئيسية + بطاقة «أضف التطبيق» للآيفون ===== */
+  function pwa() {
+    // وضع تجربة خاص بالمالك: يتفعّل فقط بفتح jarss.sa/?jarss_app=1 مرة من جوالك (ويتوقف بـ ?jarss_app=0). باقي العملاء ما يشوفون أي شي.
+    try {
+      var q = location.search.match(/[?&]jarss_app=([01])/);
+      if (q) localStorage.setItem("jarss_app_test", q[1]);
+      if (localStorage.getItem("jarss_app_test") !== "1") return;
+    } catch (e) { return; }
+    var base = DATA, hd = D.head;
+    function meta(n, c) { if (D.querySelector('meta[name="' + n + '"]')) return; var m = D.createElement("meta"); m.name = n; m.content = c; hd.appendChild(m); }
+    meta("apple-mobile-web-app-capable", "yes"); meta("mobile-web-app-capable", "yes");
+    meta("apple-mobile-web-app-title", L("جارسس", "JARSS")); meta("apple-mobile-web-app-status-bar-style", "default"); meta("application-name", L("حدائق جارسس", "JARSS Gardens"));
+    if (!D.querySelector('meta[name="theme-color"]')) meta("theme-color", "#ffffff");
+    [].forEach.call(D.querySelectorAll('link[rel="apple-touch-icon"]'), function (l) { l.parentNode.removeChild(l); });
+    var ic = D.createElement("link"); ic.rel = "apple-touch-icon"; ic.sizes = "180x180"; ic.href = base + "icon-180.png"; hd.appendChild(ic);
+    if (!D.querySelector('link[rel="manifest"]')) {
+      var mf = { name: "حدائق جارسس | JARSS Gardens", short_name: L("جارسس", "JARSS"), start_url: ORIGIN + (EN ? "/en/" : "/") + "?source=app", scope: ORIGIN + "/", display: "standalone", background_color: "#ffffff", theme_color: "#ffffff", lang: EN ? "en" : "ar", dir: EN ? "ltr" : "rtl",
+        icons: [{ src: base + "icon-192.png", sizes: "192x192", type: "image/png" }, { src: base + "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }] };
+      var lm = D.createElement("link"); lm.rel = "manifest"; lm.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(mf)); hd.appendChild(lm);
+    }
+    // بطاقة الإرشاد: آيفون + سفاري فقط، مو داخل التطبيق، من ثاني زيارة، مرة كل 30 يوم، وما تطلع في السلة والدفع
+    var ua = navigator.userAgent, ios = /iPhone|iPod/.test(ua), safari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|Snapchat|TikTok|Twitter|LinkedIn|GSA/.test(ua);
+    var stand = navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+    if (!ios || !safari || stand || /\/(cart|checkout|account|auth|login|orders)/.test(P)) return;
+    var k = "jarss_app_hint", now = Date.now(), st = {};
+    try { st = JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) {}
+    st.v = (st.v || 0) + 1; try { localStorage.setItem(k, JSON.stringify(st)); } catch (e) {}
+    if (st.t && now - st.t < 864e5) return;
+    setTimeout(function () {
+      if (D.getElementById("jbg-app")) return;
+      css("#jbg-app{position:fixed;inset-inline:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;background:#fff;border:1px solid rgba(19,80,41,.14);border-radius:22px;box-shadow:0 18px 50px rgba(13,56,32,.18);padding:16px 16px 14px;display:flex;gap:14px;align-items:flex-start;color:#12261A;animation:jbgUp .45s ease}@keyframes jbgUp{from{transform:translateY(30px);opacity:0}}" +
+        "#jbg-app img{width:54px;height:54px;border-radius:14px;border:1px solid rgba(19,80,41,.12);flex:none}#jbg-app b{display:block;font-size:15px;font-weight:800;margin-bottom:4px}#jbg-app p{margin:0;font-size:13.5px;line-height:1.8;color:#4B5D50}#jbg-app svg{width:17px;height:17px;vertical-align:-3px;color:#135029}" +
+        "#jbg-app .x{position:absolute;inset-inline-end:8px;top:6px;border:0;background:none;font-size:22px;line-height:1;color:#6E7F72;padding:6px;cursor:pointer}", "jbg-app-css");
+      var SH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+      var d = D.createElement("div"); d.id = "jbg-app"; d.setAttribute("role", "dialog");
+      d.innerHTML = '<img src="' + base + 'icon-180.png" alt=""><div><b>' + L("أضف جارسس إلى شاشة جوالك", "Add JARSS to your Home Screen") + "</b><p>" +
+        L("اضغط " + SH + " «مشاركة» في الأسفل، ثم «إضافة إلى الشاشة الرئيسية».", "Tap " + SH + " Share below, then “Add to Home Screen”.") + '</p></div><button class="x" aria-label="' + L("إغلاق", "Close") + '">×</button>';
+      D.body.appendChild(d);
+      function close() { st.t = Date.now(); try { localStorage.setItem(k, JSON.stringify(st)); } catch (e) {} if (d.parentNode) d.parentNode.removeChild(d); }
+      d.querySelector(".x").onclick = close; setTimeout(close, 15000);
+    }, 6000);
+  }
+
   onReady(function () {
+    try { pwa(); } catch (e) {}
     try { navLinks(); setTimeout(navLinks, 1500); } catch (e) {}
     try { localBusiness(); } catch (e) {}
     try { contactRate(); } catch (e) {}
