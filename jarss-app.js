@@ -3051,7 +3051,7 @@ try {
   var EN = /^\/en(-[a-z]{2})?(\/|$)/i.test(PATH) || H.lang === "en";
   var P = PATH.replace(/^\/(ar|en)(-[a-z]{2})?(?=\/|$)/i, "") || "/";
   var ORIGIN = "https://jarss.sa";
-  var WA = "966555680472", GBP = "https://g.page/r/CREH-Hfd-qEuECA", GREV = "https://g.page/r/CREH-Hfd-qEuECA/review";
+  var WA = "966555680472", GBP = "https://maps.google.com/maps?cid=3360242626102560529", GREV = "https://g.page/r/CREH-Hfd-qEuECA/review";
   var SRC = (function () { var s = D.querySelector('script[src*="jarss-cdn"]'); return s ? s.src : ""; })();
   var DATA = "https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/";
   var LOGO_PNG = "https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/logo.png";
@@ -3153,7 +3153,7 @@ try {
   /* ===== LocalBusiness في الرئيسية ===== */
   function localBusiness() {
     if (P !== "/") return;
-    ld({ "@context": "https://schema.org", "@type": ["LocalBusiness", "GardenStore"], "@id": ORIGIN + "/#business", name: "حدائق جارسس | JARSS Gardens", url: ORIGIN, logo: LOGO_PNG, image: LOGO_PNG,
+    ld({ "@context": "https://schema.org", "@type": ["LocalBusiness", "GardenStore"], "@id": ORIGIN + "/#business", hasMap: GBP, identifier: { "@type": "PropertyValue", propertyID: "Google Place ID", value: "ChIJ3YuBY8lsRI4REQf4d936oS4" }, name: "حدائق جارسس | JARSS Gardens", url: ORIGIN, logo: LOGO_PNG, image: LOGO_PNG,
       telephone: "+966555680472", email: "Info@jarss.sa",
       address: { "@type": "PostalAddress", addressLocality: "Riyadh", addressRegion: "Riyadh", addressCountry: "SA" },
       openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "23:00" }],
@@ -3181,7 +3181,7 @@ try {
 
   /* ===== «قيّمنا في قوقل» في صفحة تواصل معنا ===== */
   function contactRate() {
-    if (!/^\/pages\/contact-us$/.test(P) || D.getElementById("jbg-rate")) return;
+    if (!/^\/pages\/(contact-us|business-services)$/.test(P) || D.getElementById("jbg-rate")) return;
     var main = D.querySelector("main"); if (!main) return;
     css("#jbg-rate{width:min(720px,100% - 40px);margin:28px auto 48px;padding:22px 24px;border:1px solid rgba(13,56,32,.14);background:#FBF8F1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:" + F + "}#jbg-rate p{margin:0;font-size:15.5px;color:#33433A}#jbg-rate a{padding:12px 22px;background:#0D3820;color:#F3EEE3!important;font-size:14.5px;font-weight:600;text-decoration:none!important}", "jbg-rate-css");
     var d = D.createElement("div"); d.id = "jbg-rate";
