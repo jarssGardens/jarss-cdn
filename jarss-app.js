@@ -3210,7 +3210,7 @@ try {
     // وضع تجربة خاص بالمالك: يتفعّل فقط بفتح jarss.sa/?jarss_app=1 مرة من جوالك (ويتوقف بـ ?jarss_app=0). باقي العملاء ما يشوفون أي شي.
     try {
       var q = location.search.match(/[?&]jarss_app=([01])/);
-      if (q) localStorage.setItem("jarss_app_test", q[1]);
+      if (q) { localStorage.setItem("jarss_app_test", q[1]); localStorage.removeItem("jarss_app_hint"); }
       if (localStorage.getItem("jarss_app_test") !== "1") return;
     } catch (e) { return; }
     var base = DATA, hd = D.head;
