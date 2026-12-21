@@ -3053,7 +3053,7 @@ try {
   var ORIGIN = "https://jarss.sa";
   var WA = "966555680472", GBP = "https://maps.google.com/maps?cid=3360242626102560529", GREV = "https://g.page/r/CREH-Hfd-qEuECA/review";
   var SRC = (function () { var s = D.querySelector('script[src*="jarss-cdn"]'); return s ? s.src : ""; })();
-  var DATA = "https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/";
+  var DATA = SRC ? SRC.replace(/jarss-app\.js.*$/, "") + "data/" : "https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/";
   var LOGO_PNG = "https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/logo.png";
   function L(a, e) { return EN ? e : a; }
   function onReady(fn) { if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", fn); else fn(); }
@@ -3122,7 +3122,7 @@ try {
   }
   function article(data, slug) {
     var p = (data.posts || []).filter(function (x) { return x.slug === slug; })[0];
-    if (!p) { genericArticle(); return; }
+    if (!p || !t(p.content)) { genericArticle(); return; }
     articleLd(p);
     var h = host(); if (!h) return;
     var body = t(p.content), words = body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 200));
