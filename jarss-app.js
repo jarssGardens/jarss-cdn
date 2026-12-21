@@ -3042,3 +3042,161 @@ try {
   function go() { if (!mount()) setTimeout(go, 120); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
+/* ===== جارسس: المدونة، التقييمات، بيانات السيو المنظمة ===== */
+(function () {
+  "use strict";
+  if (window.__jarssBlog) return; window.__jarssBlog = 1;
+  var D = document, H = D.documentElement;
+  var PATH = location.pathname.replace(/\/+$/, "") || "/";
+  var EN = /^\/en(-[a-z]{2})?(\/|$)/i.test(PATH) || H.lang === "en";
+  var P = PATH.replace(/^\/(ar|en)(-[a-z]{2})?(?=\/|$)/i, "") || "/";
+  var ORIGIN = "https://jarss.sa";
+  var WA = "966555680472", GBP = "https://g.page/r/CREH-Hfd-qEuECA", GREV = "https://g.page/r/CREH-Hfd-qEuECA/review";
+  var SRC = (function () { var s = D.querySelector('script[src*="jarss-cdn"]'); return s ? s.src : ""; })();
+  var DATA = "https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/";
+  var LOGO_PNG = "https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/logo.png";
+  function L(a, e) { return EN ? e : a; }
+  function onReady(fn) { if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", fn); else fn(); }
+  function get(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function ld(obj, id) { if (D.getElementById(id)) return; var s = D.createElement("script"); s.type = "application/ld+json"; s.id = id; s.textContent = JSON.stringify(obj); D.head.appendChild(s); }
+  function hasLd(re) { return [].some.call(D.querySelectorAll('script[type="application/ld+json"]'), function (s) { return re.test(s.textContent); }); }
+  function fmtDate(iso) { try { return new Date(iso).toLocaleDateString(EN ? "en-GB" : "ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso.slice(0, 10); } }
+  function css(t, id) { if (D.getElementById(id)) return; var s = D.createElement("style"); s.id = id; s.textContent = t; D.head.appendChild(s); }
+
+  var F = "'IBM Plex Sans Arabic',system-ui,sans-serif";
+  var BASE_CSS =
+    "html.jbg-on main>*:not(.jbg-host){display:none!important}" +
+    ".jbg-host{background:#F3EEE3;color:#1F2A22;font-family:" + F + ";padding:0 0 72px}.jbg-host *{box-sizing:border-box;font-family:" + F + "}" +
+    ".jbg-w{width:min(1160px,100% - 40px);margin:0 auto}.jbg-r{width:min(720px,100% - 40px);margin:0 auto}" +
+    ".jbg-ey{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:#A8884A}.jbg-ey:before{content:'';width:32px;height:1px;background:#C8A96A}" +
+    ".jbg-hd{padding:56px 0 34px;border-bottom:1px solid rgba(13,56,32,.12);margin-bottom:40px}.jbg-hd h1{margin:14px 0 0;font-size:clamp(32px,5vw,48px);line-height:1.3;font-weight:700;color:#0D3820}.jbg-hd p{margin:12px 0 0;font-size:16.5px;line-height:1.9;color:#4B5A4F;max-width:620px}" +
+    ".jbg-g{display:grid;gap:28px}@media(min-width:700px){.jbg-g{grid-template-columns:repeat(2,1fr)}}@media(min-width:1040px){.jbg-g{grid-template-columns:repeat(3,1fr)}}" +
+    ".jbg-c{display:flex;flex-direction:column;background:#FBF8F1;border:1px solid rgba(13,56,32,.12);text-decoration:none!important;color:inherit;transition:border-color .25s}.jbg-c:hover{border-color:#C8A96A}" +
+    ".jbg-c figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:#E6DFCF}.jbg-c img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.jbg-c:hover img{transform:scale(1.03)}" +
+    ".jbg-c div{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}.jbg-c time{font-size:12.5px;color:#7D8A80}.jbg-c h2{margin:0;font-size:19px;line-height:1.55;font-weight:700;color:#0D3820}.jbg-c p{margin:0;font-size:14.5px;line-height:1.85;color:#4B5A4F}.jbg-c span{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:#A8884A}" +
+    ".jbg-cv{margin:0;width:100%;aspect-ratio:4/3;overflow:hidden;background:#E6DFCF}@media(min-width:700px){.jbg-cv{aspect-ratio:21/9}}.jbg-cv img{width:100%;height:100%;object-fit:cover;display:block}" +
+    ".jbg-ah{padding:40px 0 8px}.jbg-ah a.bk{font-size:14px;color:#A8884A;text-decoration:none}.jbg-ah h1{margin:18px 0 0;font-size:clamp(30px,4.6vw,44px);line-height:1.35;font-weight:700;color:#0D3820}.jbg-meta{margin-top:14px;font-size:13.5px;color:#7D8A80;display:flex;gap:10px;flex-wrap:wrap}.jbg-lead{margin:22px 0 0;font-size:19px;line-height:1.85;color:#33433A;padding-bottom:28px;border-bottom:1px solid rgba(13,56,32,.12)}" +
+    ".jbg-b{padding-top:28px;font-size:17.5px;line-height:1.9;color:#26332A}.jbg-b p{margin:0 0 1.25em}.jbg-b h2{margin:1.8em 0 .6em;font-size:25px;line-height:1.5;font-weight:700;color:#0D3820}.jbg-b h3{margin:1.5em 0 .5em;font-size:20px;color:#0D3820}.jbg-b ul,.jbg-b ol{margin:0 0 1.25em;padding-inline-start:1.3em}.jbg-b li{margin-bottom:.4em}" +
+    ".jbg-b a,.jbg-host .jbg-lk{color:#A8884A;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.jbg-b small{display:block;margin-top:2em;padding-top:1.2em;border-top:1px solid rgba(13,56,32,.12);font-size:13.5px;line-height:1.9;color:#6B776E}.jbg-b img{max-width:100%;height:auto}" +
+    ".jbg-cta{margin:44px 0 0;padding:32px 30px;background:#0D3820;color:#F3EEE3;border:1px solid #0D3820}.jbg-cta .jbg-ey{color:#C8A96A}.jbg-cta h2{margin:12px 0 8px;font-size:24px;line-height:1.5;color:#F3EEE3}.jbg-cta p{margin:0;font-size:15.5px;line-height:1.9;color:rgba(243,238,227,.78)}" +
+    ".jbg-cta a{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:14px 26px;background:#C8A96A;color:#0D3820!important;font-weight:600;font-size:15px;text-decoration:none!important;border:0;transition:background .25s}.jbg-cta a:hover{background:#D8BE86}.jbg-cta svg{width:18px;height:18px}" +
+    ".jbg-more{margin-top:56px}.jbg-more h2{font-size:22px;color:#0D3820;margin:0 0 22px}";
+
+  var ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"' + (EN ? "" : ' style="transform:scaleX(-1)"') + '><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  function host() {
+    var main = D.querySelector("main"); if (!main) return null;
+    var h = main.querySelector(".jbg-host"); if (h) return h;
+    h = D.createElement("section"); h.className = "jbg-host"; main.insertBefore(h, main.firstChild);
+    css(BASE_CSS, "jbg-css"); H.classList.add("jbg-on");
+    return h;
+  }
+  function t(o) { return o ? (EN ? (o.en || o.ar) : (o.ar || o.en)) : ""; }
+  function card(p) {
+    return '<a class="jbg-c" href="' + (EN ? "/en" : "") + "/blogs/" + p.slug + '"><figure><img src="' + esc(p.cover_medium || p.cover) + '" alt="' + esc(t(p.alt)) + '" loading="lazy"></figure><div><time datetime="' + p.published + '">' + fmtDate(p.published) + "</time><h2>" + esc(t(p.title)) + "</h2><p>" + esc(t(p.snippet)) + "</p><span>" + L("اقرأ المقال", "Read article") + "</span></div></a>";
+  }
+  function cta() {
+    return '<aside class="jbg-cta"><div class="jbg-ey">' + L("للشركات والمشاريع", "For companies & projects") + "</div><h2>" + L("خدمات الشركات والمشاريع", "Business & project services") + "</h2><p>" +
+      L("توريد الأشجار والنباتات والثيل، وتنفيذ أعمال التشجير والري، وعقود الصيانة للمطورين والمقاولين والمنشآت في الرياض.", "Tree, plant and turf supply, planting and irrigation works, and maintenance contracts for developers, contractors and institutions in Riyadh.") +
+      '</p><a href="' + ORIGIN + "/pages/business-services" + (EN ? "?lang=en" : "") + '">' + L("اطلع على خدماتنا", "View our services") + ARR + "</a></aside>";
+  }
+  function articleLd(p) {
+    if (hasLd(/"(BlogPosting|Article|NewsArticle)"/)) return;
+    var url = ORIGIN + (EN ? "/en" : "") + "/blogs/" + p.slug;
+    ld({ "@context": "https://schema.org", "@type": "BlogPosting", mainEntityOfPage: { "@type": "WebPage", "@id": url }, headline: t(p.title), description: t(p.snippet), image: [p.cover], datePublished: p.published, dateModified: p.updated || p.published, inLanguage: EN ? "en" : "ar",
+      author: { "@type": "Organization", name: "حدائق جارسس | JARSS Gardens", url: ORIGIN },
+      publisher: { "@type": "Organization", name: "حدائق جارسس | JARSS Gardens", url: ORIGIN, logo: { "@type": "ImageObject", url: LOGO_PNG } } }, "jbg-ld-article");
+  }
+  function blogList(data) {
+    var h = host(); if (!h) return;
+    var posts = (data.posts || []).slice().sort(function (a, b) { return a.published < b.published ? 1 : -1; });
+    h.innerHTML = '<div class="jbg-w"><header class="jbg-hd"><div class="jbg-ey">' + L("مدونة جارسس", "JARSS Journal") + "</div><h1>" + L("المدونة", "Blog") + "</h1><p>" +
+      L("مقالات عملية عن الأشجار والنباتات وتنسيق الحدائق في مناخ الرياض.", "Practical articles on trees, plants and landscaping in Riyadh's climate.") + '</p></header><div class="jbg-g">' + posts.map(card).join("") + "</div></div>";
+    D.title = L("المدونة | حدائق جارسس", "Blog | JARSS Gardens");
+  }
+  function article(data, slug) {
+    var p = (data.posts || []).filter(function (x) { return x.slug === slug; })[0];
+    if (!p) { genericArticle(); return; }
+    articleLd(p);
+    var h = host(); if (!h) return;
+    var body = t(p.content), words = body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 200));
+    var others = (data.posts || []).filter(function (x) { return x.slug !== slug; }).slice(0, 3);
+    h.innerHTML = '<figure class="jbg-cv"><img src="' + esc(p.cover) + '" alt="' + esc(t(p.alt)) + '" fetchpriority="high"></figure>' +
+      '<article class="jbg-r"><header class="jbg-ah"><a class="bk" href="' + (EN ? "/en" : "") + '/blogs">' + L("← المدونة", "← Blog").replace(EN ? "" : "←", EN ? "" : "→") + "</a><h1>" + esc(t(p.title)) + '</h1><div class="jbg-meta"><time datetime="' + p.published + '">' + fmtDate(p.published) + "</time><span>·</span><span>" + L(mins + " دقائق قراءة", mins + " min read") + '</span></div><p class="jbg-lead">' + esc(t(p.snippet)) + '</p></header><div class="jbg-b">' + body + "</div>" + cta() +
+      (others.length ? '<section class="jbg-more"><h2>' + L("مقالات أخرى", "More articles") + '</h2><div class="jbg-g">' + others.map(card).join("") + "</div></section>" : "") + "</article>";
+  }
+  function genericArticle() {
+    var main = D.querySelector("main"); if (!main || main.querySelector(".jbg-cta")) return;
+    css(BASE_CSS, "jbg-css");
+    var w = D.createElement("div"); w.className = "jbg-host"; w.style.padding = "0 0 40px"; w.innerHTML = '<div class="jbg-r">' + cta() + "</div>"; main.appendChild(w);
+    var og = D.querySelector('meta[property="og:image"]'), h1 = D.querySelector("main h1");
+    if (h1 && !hasLd(/"(BlogPosting|Article)"/)) ld({ "@context": "https://schema.org", "@type": "BlogPosting", headline: h1.textContent.trim(), image: og ? [og.content] : undefined, mainEntityOfPage: location.href.split("?")[0],
+      publisher: { "@type": "Organization", name: "حدائق جارسس | JARSS Gardens", logo: { "@type": "ImageObject", url: LOGO_PNG } } }, "jbg-ld-article");
+  }
+
+  /* ===== رابط المدونة في الهيدر والفوتر (يُنسخ من رابط موجود) ===== */
+  function navLinks() {
+    var href = (EN ? "/en" : "") + "/blogs", label = L("المدونة", "Blog");
+    [["header", /\/pages\/(contact-us|about-us|services)|\/categories/], ["footer", /\/pages\/(about-us|contact-us|services)/]].forEach(function (z) {
+      var root = D.querySelector(z[0]); if (!root || root.querySelector('a[href$="/blogs"],a[href*="/blogs?"],.jbg-nav')) return;
+      var refs = [].filter.call(root.querySelectorAll("a[href]"), function (a) { return z[1].test(a.getAttribute("href")) && a.textContent.trim().length < 40; });
+      var ref = refs[refs.length - 1]; if (!ref) return;
+      var item = ref.closest("li") || ref, clone = item.cloneNode(true), a = clone.tagName === "A" ? clone : clone.querySelector("a");
+      if (!a) return; a.setAttribute("href", href); a.classList.add("jbg-nav"); a.removeAttribute("aria-current");
+      var tn = null, w = D.createTreeWalker(a, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { if (n.nodeValue.trim()) { tn = n; break; } }
+      if (tn) tn.nodeValue = label; else a.textContent = label;
+      item.parentNode.insertBefore(clone, item.nextSibling);
+    });
+  }
+
+  /* ===== LocalBusiness في الرئيسية ===== */
+  function localBusiness() {
+    if (P !== "/") return;
+    ld({ "@context": "https://schema.org", "@type": ["LocalBusiness", "GardenStore"], "@id": ORIGIN + "/#business", name: "حدائق جارسس | JARSS Gardens", url: ORIGIN, logo: LOGO_PNG, image: LOGO_PNG,
+      telephone: "+966555680472", email: "Info@jarss.sa",
+      address: { "@type": "PostalAddress", addressLocality: "Riyadh", addressRegion: "Riyadh", addressCountry: "SA" },
+      openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "23:00" }],
+      sameAs: [GBP, "https://www.instagram.com/jarss_sa"] }, "jbg-ld-local");
+  }
+
+  /* ===== آراء عملائنا في الرئيسية (تظهر عند 3 تقييمات أو أكثر، بدون أي Schema) ===== */
+  function testimonials(data) {
+    if (P !== "/") return;
+    var list = (data.reviews || []).filter(function (r) { return r && r.text && r.name && r.rating >= 4; });
+    if (list.length < 3 || D.getElementById("jbg-rv")) return;
+    css(
+      "#jbg-rv{background:#F3EEE3;padding:64px 0;font-family:" + F + ";color:#1F2A22}#jbg-rv *{box-sizing:border-box;font-family:" + F + "}#jbg-rv .in{width:min(1160px,100% - 40px);margin:0 auto}" +
+      "#jbg-rv h2{margin:12px 0 30px;font-size:clamp(26px,4vw,36px);color:#0D3820;font-weight:700}#jbg-rv .ey{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:#A8884A}#jbg-rv .ey:before{content:'';width:32px;height:1px;background:#C8A96A}" +
+      "#jbg-rv .g{display:grid;gap:18px}@media(min-width:760px){#jbg-rv .g{grid-template-columns:repeat(3,1fr)}}#jbg-rv blockquote{margin:0;padding:26px 24px;background:#FBF8F1;border:1px solid rgba(13,56,32,.12);display:flex;flex-direction:column;gap:14px}" +
+      "#jbg-rv .st{color:#C8A96A;letter-spacing:3px;font-size:15px}#jbg-rv p{margin:0;font-size:15.5px;line-height:1.9;color:#33433A}#jbg-rv cite{font-style:normal;font-size:14px;font-weight:600;color:#0D3820;margin-top:auto}" +
+      "#jbg-rv .bt{display:inline-flex;margin-top:28px;padding:14px 24px;border:1px solid #0D3820;color:#0D3820!important;font-size:15px;font-weight:600;text-decoration:none!important;transition:background .25s,color .25s}#jbg-rv .bt:hover{background:#0D3820;color:#F3EEE3!important}", "jbg-rv-css");
+    var s = D.createElement("section"); s.id = "jbg-rv";
+    s.innerHTML = '<div class="in"><div class="ey">' + L("آراء عملائنا", "What our clients say") + "</div><h2>" + L("ثقة نعتز بها", "Trust we are proud of") + '</h2><div class="g">' +
+      list.slice(0, 3).map(function (r) { var nm = String(r.name).trim().split(/\s+/)[0]; return '<blockquote><span class="st" aria-label="' + r.rating + '/5">' + "★★★★★".slice(0, Math.round(r.rating)) + "</span><p>" + esc(r.text) + "</p><cite>" + esc(nm) + "</cite></blockquote>"; }).join("") +
+      '</div><a class="bt" href="' + GBP + '" target="_blank" rel="noopener">' + L("اقرأ تقييماتنا في قوقل", "Read our Google reviews") + "</a></div>";
+    var anchor = D.getElementById("jh-nl") || D.querySelector("footer");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(s, anchor);
+  }
+
+  /* ===== «قيّمنا في قوقل» في صفحة تواصل معنا ===== */
+  function contactRate() {
+    if (!/^\/pages\/contact-us$/.test(P) || D.getElementById("jbg-rate")) return;
+    var main = D.querySelector("main"); if (!main) return;
+    css("#jbg-rate{width:min(720px,100% - 40px);margin:28px auto 48px;padding:22px 24px;border:1px solid rgba(13,56,32,.14);background:#FBF8F1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:" + F + "}#jbg-rate p{margin:0;font-size:15.5px;color:#33433A}#jbg-rate a{padding:12px 22px;background:#0D3820;color:#F3EEE3!important;font-size:14.5px;font-weight:600;text-decoration:none!important}", "jbg-rate-css");
+    var d = D.createElement("div"); d.id = "jbg-rate";
+    d.innerHTML = "<p>" + L("تجربتك معنا تهمنا.", "Your experience matters to us.") + '</p><a href="' + GREV + '" target="_blank" rel="noopener">' + L("قيّمنا في قوقل", "Rate us on Google") + "</a>";
+    main.appendChild(d);
+  }
+
+  onReady(function () {
+    try { navLinks(); setTimeout(navLinks, 1500); } catch (e) {}
+    try { localBusiness(); } catch (e) {}
+    try { contactRate(); } catch (e) {}
+    var m = P.match(/^\/blogs(?:\/([^\/?#]+))?$/);
+    if (m) {
+      get(DATA + "blog.json").then(function (d) { if (m[1]) article(d, decodeURIComponent(m[1])); else blogList(d); }).catch(function () { if (m[1]) genericArticle(); });
+    }
+    if (P === "/") get(DATA + "reviews.json").then(testimonials).catch(function () {});
+  });
+})();
