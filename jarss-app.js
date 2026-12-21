@@ -3073,9 +3073,9 @@ try {
     ".jbg-hd{padding:clamp(26px,5vw,48px) 0 clamp(18px,3vw,28px)}.jbg-hd h1{margin:8px 0 6px;font-size:clamp(26px,3.4vw,38px);line-height:1.4;font-weight:800;color:#12261A}.jbg-hd p{margin:0;font-size:15px;line-height:1.9;color:#4B5D50;max-width:560px}" +
     ".jbg-g{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:640px){.jbg-g{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.jbg-g{grid-template-columns:repeat(3,1fr)}}" +
     ".jbg-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(19,80,41,.12);border-radius:22px;overflow:hidden;text-decoration:none!important;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}.jbg-c:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(13,56,32,.10);border-color:rgba(19,80,41,.22)}" +
-    ".jbg-c figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#EEF3EC}.jbg-c img{width:100%;height:100%;object-fit:cover;display:block}" +
+    ".jbg-c figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#fff;border-bottom:1px solid rgba(19,80,41,.08)}.jbg-c img{width:100%;height:100%;object-fit:contain;display:block}" +
     ".jbg-c div{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.jbg-c time{font-size:12.5px;color:#6E7F72}.jbg-c h2,.jbg-c h3{margin:0;font-size:17.5px;line-height:1.6;font-weight:800;color:#12261A}.jbg-c p{margin:0;font-size:14px;line-height:1.85;color:#4B5D50;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.jbg-c span{margin-top:auto;padding-top:4px;font-size:14px;font-weight:700;color:#135029}" +
-    ".jbg-g.one{grid-template-columns:1fr}@media(min-width:900px){.jbg-g.one .jbg-c{flex-direction:row}.jbg-g.one figure{flex:0 0 56%;aspect-ratio:16/10}.jbg-g.one .jbg-c div{padding:32px;justify-content:center}.jbg-g.one h2{font-size:24px}.jbg-g.one p{font-size:15.5px}}" +
+    ".jbg-g.one{grid-template-columns:1fr}@media(min-width:900px){.jbg-g.one .jbg-c{flex-direction:row}.jbg-g.one figure{flex:0 0 56%;aspect-ratio:16/10}.jbg-g.one .jbg-c div{padding:32px;justify-content:center}.jbg-g.one h2,.jbg-g.one h3{font-size:24px}.jbg-g.one p{font-size:15.5px}}" +
     ".jbg-ah{padding:clamp(22px,4vw,40px) 0 18px}.jbg-ah a.bk{font-size:14px;font-weight:600;color:#135029;text-decoration:none}.jbg-ah h1{margin:12px 0 0;font-size:clamp(26px,3.6vw,40px);line-height:1.45;font-weight:800;color:#12261A}.jbg-meta{margin-top:10px;font-size:13.5px;color:#6E7F72;display:flex;gap:8px;flex-wrap:wrap}" +
     ".jbg-cv{margin:0 0 8px;border-radius:24px;overflow:hidden;background:#EEF3EC;border:1px solid rgba(19,80,41,.10)}.jbg-cv img{width:100%;height:auto;display:block}" +
     ".jbg-lead{margin:18px 0 0;font-size:18px;line-height:1.9;color:#2E4034;font-weight:500}" +
@@ -3172,7 +3172,7 @@ try {
     var an = homeAnchor(); if (!posts.length || !an) return;
     css(BASE_CSS.replace(/^"html\.jbg-on[^"]*"\s*\+\s*/, ""), "jbg-css-home");
     var s = D.createElement("section"); s.id = "jbg-hb"; s.className = "jbg-sec";
-    s.innerHTML = '<div class="jbg-w"><div class="jbg-top"><div><span class="jbg-ey">' + L("مدونة جارسس", "JARSS Journal") + '</span><h2 class="t">' + L("من المدونة", "From the blog") + '</h2></div><a class="all" href="' + (EN ? "/en" : "") + '/blogs">' + L("كل المقالات", "All articles") + '</a></div><div class="jbg-g">' + posts.map(card).join("").replace(/<h2>/g, "<h3>").replace(/<\/h2>/g, "</h3>") + "</div></div>";
+    s.innerHTML = '<div class="jbg-w"><div class="jbg-top"><div><span class="jbg-ey">' + L("مدونة جارسس", "JARSS Journal") + '</span><h2 class="t">' + L("من المدونة", "From the blog") + '</h2></div><a class="all" href="' + (EN ? "/en" : "") + '/blogs">' + L("كل المقالات", "All articles") + '</a></div><div class="jbg-g' + (posts.length === 1 ? " one" : "") + '">' + posts.map(card).join("").replace(/<h2>/g, "<h3>").replace(/<\/h2>/g, "</h3>") + "</div></div>";
     an.parentNode.insertBefore(s, D.getElementById("jbg-rv") || an);
   }
   function testimonials(data) {
@@ -3183,7 +3183,7 @@ try {
     var list = (data.reviews || []).filter(function (r) { return r && r.text && r.name && r.rating >= 4; });
     var s = D.createElement("section"); s.id = "jbg-rv"; s.className = "jbg-sec";
     var cards = list.length >= 3 ? '<div class="rg">' + list.slice(0, 3).map(function (r) { var nm = String(r.name).trim().split(/\s+/)[0]; return '<blockquote><span class="st" aria-label="' + r.rating + '/5">' + "★★★★★".slice(0, Math.round(r.rating)) + "</span><p>" + esc(r.text) + "</p><cite>" + esc(nm) + "</cite></blockquote>"; }).join("") + "</div>" : '<p class="note">' + L("تجربتك تهمنا، وتقييمك يساعد غيرك يختار بثقة.", "Your experience matters, and your review helps others choose with confidence.") + "</p>";
-    s.innerHTML = '<div class="jbg-w"><div class="jbg-top"><div><span class="jbg-ey">' + L("آراء عملائنا", "Client reviews") + '</span><h2 class="t">' + L("آراء عملائنا", "What our clients say") + "</h2></div></div>" + cards +
+    s.innerHTML = '<div class="jbg-w"><div class="jbg-top"><div><span class="jbg-ey">' + L("تقييمات قوقل", "Google reviews") + '</span><h2 class="t">' + L("آراء عملائنا", "What our clients say") + "</h2></div></div>" + cards +
       '<div class="gb"><a class="jbg-btn" href="' + GBP + '" target="_blank" rel="noopener">' + L("اقرأ تقييماتنا في قوقل", "Read our Google reviews") + '</a><a class="jbg-btn o" href="' + GREV + '" target="_blank" rel="noopener">' + L("قيّمنا في قوقل", "Rate us on Google") + "</a></div></div>";
     an.parentNode.insertBefore(s, an);
   }
