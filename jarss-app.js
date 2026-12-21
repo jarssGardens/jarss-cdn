@@ -3064,24 +3064,29 @@ try {
   function fmtDate(iso) { try { return new Date(iso).toLocaleDateString(EN ? "en-GB" : "ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso.slice(0, 10); } }
   function css(t, id) { if (D.getElementById(id)) return; var s = D.createElement("style"); s.id = id; s.textContent = t; D.head.appendChild(s); }
 
-  var F = "'IBM Plex Sans Arabic',system-ui,sans-serif";
+  var F = "inherit";
   var BASE_CSS =
     "html.jbg-on main>*:not(.jbg-host){display:none!important}" +
-    ".jbg-host{background:#F3EEE3;color:#1F2A22;font-family:" + F + ";padding:0 0 72px}.jbg-host *{box-sizing:border-box;font-family:" + F + "}" +
-    ".jbg-w{width:min(1160px,100% - 40px);margin:0 auto}.jbg-r{width:min(720px,100% - 40px);margin:0 auto}" +
-    ".jbg-ey{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:#A8884A}.jbg-ey:before{content:'';width:32px;height:1px;background:#C8A96A}" +
-    ".jbg-hd{padding:56px 0 34px;border-bottom:1px solid rgba(13,56,32,.12);margin-bottom:40px}.jbg-hd h1{margin:14px 0 0;font-size:clamp(32px,5vw,48px);line-height:1.3;font-weight:700;color:#0D3820}.jbg-hd p{margin:12px 0 0;font-size:16.5px;line-height:1.9;color:#4B5A4F;max-width:620px}" +
-    ".jbg-g{display:grid;gap:28px}@media(min-width:700px){.jbg-g{grid-template-columns:repeat(2,1fr)}}@media(min-width:1040px){.jbg-g{grid-template-columns:repeat(3,1fr)}}" +
-    ".jbg-c{display:flex;flex-direction:column;background:#FBF8F1;border:1px solid rgba(13,56,32,.12);text-decoration:none!important;color:inherit;transition:border-color .25s}.jbg-c:hover{border-color:#C8A96A}" +
-    ".jbg-c figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:#E6DFCF}.jbg-c img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.jbg-c:hover img{transform:scale(1.03)}" +
-    ".jbg-c div{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}.jbg-c time{font-size:12.5px;color:#7D8A80}.jbg-c h2{margin:0;font-size:19px;line-height:1.55;font-weight:700;color:#0D3820}.jbg-c p{margin:0;font-size:14.5px;line-height:1.85;color:#4B5A4F}.jbg-c span{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:#A8884A}" +
-    ".jbg-cv{margin:0;width:100%;aspect-ratio:4/3;overflow:hidden;background:#E6DFCF}@media(min-width:700px){.jbg-cv{aspect-ratio:21/9}}.jbg-cv img{width:100%;height:100%;object-fit:cover;display:block}" +
-    ".jbg-ah{padding:40px 0 8px}.jbg-ah a.bk{font-size:14px;color:#A8884A;text-decoration:none}.jbg-ah h1{margin:18px 0 0;font-size:clamp(30px,4.6vw,44px);line-height:1.35;font-weight:700;color:#0D3820}.jbg-meta{margin-top:14px;font-size:13.5px;color:#7D8A80;display:flex;gap:10px;flex-wrap:wrap}.jbg-lead{margin:22px 0 0;font-size:19px;line-height:1.85;color:#33433A;padding-bottom:28px;border-bottom:1px solid rgba(13,56,32,.12)}" +
-    ".jbg-b{padding-top:28px;font-size:17.5px;line-height:1.9;color:#26332A}.jbg-b p{margin:0 0 1.25em}.jbg-b h2{margin:1.8em 0 .6em;font-size:25px;line-height:1.5;font-weight:700;color:#0D3820}.jbg-b h3{margin:1.5em 0 .5em;font-size:20px;color:#0D3820}.jbg-b ul,.jbg-b ol{margin:0 0 1.25em;padding-inline-start:1.3em}.jbg-b li{margin-bottom:.4em}" +
-    ".jbg-b a,.jbg-host .jbg-lk{color:#A8884A;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.jbg-b small{display:block;margin-top:2em;padding-top:1.2em;border-top:1px solid rgba(13,56,32,.12);font-size:13.5px;line-height:1.9;color:#6B776E}.jbg-b img{max-width:100%;height:auto}" +
-    ".jbg-cta{margin:44px 0 0;padding:32px 30px;background:#0D3820;color:#F3EEE3;border:1px solid #0D3820}.jbg-cta .jbg-ey{color:#C8A96A}.jbg-cta h2{margin:12px 0 8px;font-size:24px;line-height:1.5;color:#F3EEE3}.jbg-cta p{margin:0;font-size:15.5px;line-height:1.9;color:rgba(243,238,227,.78)}" +
-    ".jbg-cta a{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:14px 26px;background:#C8A96A;color:#0D3820!important;font-weight:600;font-size:15px;text-decoration:none!important;border:0;transition:background .25s}.jbg-cta a:hover{background:#D8BE86}.jbg-cta svg{width:18px;height:18px}" +
-    ".jbg-more{margin-top:56px}.jbg-more h2{font-size:22px;color:#0D3820;margin:0 0 22px}";
+    ".jbg-host{color:#12261A;padding:0 16px clamp(40px,6vw,72px)}.jbg-host *{box-sizing:border-box}" +
+    ".jbg-w{max-width:1160px;margin:0 auto}.jbg-r{max-width:760px;margin:0 auto}" +
+    ".jbg-ey{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#8C6A2F;letter-spacing:.04em}.jbg-ey:before{content:'';width:22px;height:1px;background:#B49A70}" +
+    ".jbg-hd{padding:clamp(26px,5vw,48px) 0 clamp(18px,3vw,28px)}.jbg-hd h1{margin:8px 0 6px;font-size:clamp(26px,3.4vw,38px);line-height:1.4;font-weight:800;color:#12261A}.jbg-hd p{margin:0;font-size:15px;line-height:1.9;color:#4B5D50;max-width:560px}" +
+    ".jbg-g{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:640px){.jbg-g{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.jbg-g{grid-template-columns:repeat(3,1fr)}}" +
+    ".jbg-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(19,80,41,.12);border-radius:22px;overflow:hidden;text-decoration:none!important;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}.jbg-c:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(13,56,32,.10);border-color:rgba(19,80,41,.22)}" +
+    ".jbg-c figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#EEF3EC}.jbg-c img{width:100%;height:100%;object-fit:cover;display:block}" +
+    ".jbg-c div{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.jbg-c time{font-size:12.5px;color:#6E7F72}.jbg-c h2,.jbg-c h3{margin:0;font-size:17.5px;line-height:1.6;font-weight:800;color:#12261A}.jbg-c p{margin:0;font-size:14px;line-height:1.85;color:#4B5D50;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.jbg-c span{margin-top:auto;padding-top:4px;font-size:14px;font-weight:700;color:#135029}" +
+    ".jbg-g.one{grid-template-columns:1fr}@media(min-width:900px){.jbg-g.one .jbg-c{flex-direction:row}.jbg-g.one figure{flex:0 0 56%;aspect-ratio:16/10}.jbg-g.one .jbg-c div{padding:32px;justify-content:center}.jbg-g.one h2{font-size:24px}.jbg-g.one p{font-size:15.5px}}" +
+    ".jbg-ah{padding:clamp(22px,4vw,40px) 0 18px}.jbg-ah a.bk{font-size:14px;font-weight:600;color:#135029;text-decoration:none}.jbg-ah h1{margin:12px 0 0;font-size:clamp(26px,3.6vw,40px);line-height:1.45;font-weight:800;color:#12261A}.jbg-meta{margin-top:10px;font-size:13.5px;color:#6E7F72;display:flex;gap:8px;flex-wrap:wrap}" +
+    ".jbg-cv{margin:0 0 8px;border-radius:24px;overflow:hidden;background:#EEF3EC;border:1px solid rgba(19,80,41,.10)}.jbg-cv img{width:100%;height:auto;display:block}" +
+    ".jbg-lead{margin:18px 0 0;font-size:18px;line-height:1.9;color:#2E4034;font-weight:500}" +
+    ".jbg-b{padding-top:14px;font-size:17.5px;line-height:1.95;color:#24372B}.jbg-b p{margin:0 0 1.2em}.jbg-b h2{margin:1.7em 0 .55em;font-size:clamp(21px,2.4vw,25px);line-height:1.5;font-weight:800;color:#0D3820}.jbg-b h3{margin:1.4em 0 .5em;font-size:19px;font-weight:800;color:#0D3820}.jbg-b ul,.jbg-b ol{margin:0 0 1.2em;padding-inline-start:1.3em}" +
+    ".jbg-b a{color:#135029;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#B49A70}.jbg-b small{display:block;margin-top:2em;padding-top:1.1em;border-top:1px solid rgba(19,80,41,.12);font-size:13px;line-height:1.9;color:#6E7F72}.jbg-b small a{font-weight:400}.jbg-b img{max-width:100%;height:auto;border-radius:16px}" +
+    ".jbg-cta{position:relative;margin:36px 0 0;padding:clamp(22px,4vw,36px);border-radius:28px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(232,241,229,.7));border:1px solid rgba(19,80,41,.12);box-shadow:0 18px 50px rgba(13,56,32,.08)}.jbg-cta:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#B49A70,#135029,#B49A70,transparent);opacity:.7}" +
+    ".jbg-cta h2{margin:8px 0 8px;font-size:clamp(20px,2.4vw,26px);line-height:1.5;font-weight:800;color:#12261A}.jbg-cta p{margin:0;font-size:15px;line-height:1.9;color:#4B5D50}" +
+    ".jbg-cta a,.jbg-btn{display:inline-flex;align-items:center;gap:10px;margin-top:18px;height:50px;padding:0 24px;border-radius:14px;background:linear-gradient(135deg,#135029,#0D3820);color:#fff!important;font-weight:700;font-size:15px;text-decoration:none!important;box-shadow:0 10px 24px rgba(19,80,41,.22);transition:transform .2s}.jbg-cta a:hover,.jbg-btn:hover{transform:translateY(-1px)}.jbg-cta svg,.jbg-btn svg{width:18px;height:18px}" +
+    ".jbg-btn.o{background:#fff;color:#135029!important;border:1px solid rgba(19,80,41,.25);box-shadow:none}" +
+    ".jbg-more{margin-top:44px}.jbg-more h2{font-size:20px;font-weight:800;color:#12261A;margin:0 0 16px}" +
+    ".jbg-sec{padding:clamp(28px,5vw,56px) 16px 0}.jbg-sec .jbg-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}.jbg-sec h2.t{margin:8px 0 0;font-size:clamp(21px,2.6vw,30px);line-height:1.45;font-weight:800;color:#12261A}.jbg-sec .all{font-size:14px;font-weight:700;color:#135029;text-decoration:none}";
 
   var ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"' + (EN ? "" : ' style="transform:scaleX(-1)"') + '><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -3111,8 +3116,8 @@ try {
   function blogList(data) {
     var h = host(); if (!h) return;
     var posts = (data.posts || []).slice().sort(function (a, b) { return a.published < b.published ? 1 : -1; });
-    h.innerHTML = '<div class="jbg-w"><header class="jbg-hd"><div class="jbg-ey">' + L("مدونة جارسس", "JARSS Journal") + "</div><h1>" + L("المدونة", "Blog") + "</h1><p>" +
-      L("مقالات عملية عن الأشجار والنباتات وتنسيق الحدائق في مناخ الرياض.", "Practical articles on trees, plants and landscaping in Riyadh's climate.") + '</p></header><div class="jbg-g">' + posts.map(card).join("") + "</div></div>";
+    h.innerHTML = '<div class="jbg-w"><div class="jbg-hd"><div class="jbg-ey">' + L("مدونة جارسس", "JARSS Journal") + "</div><h1>" + L("المدونة", "Blog") + "</h1><p>" +
+      L("مقالات عملية عن الأشجار والنباتات وتنسيق الحدائق في مناخ الرياض.", "Practical articles on trees, plants and landscaping in Riyadh's climate.") + '</p></div><div class="jbg-g' + (posts.length === 1 ? " one" : "") + '">' + posts.map(card).join("") + "</div></div>";
     D.title = L("المدونة | حدائق جارسس", "Blog | JARSS Gardens");
   }
   function article(data, slug) {
@@ -3122,8 +3127,7 @@ try {
     var h = host(); if (!h) return;
     var body = t(p.content), words = body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 200));
     var others = (data.posts || []).filter(function (x) { return x.slug !== slug; }).slice(0, 3);
-    h.innerHTML = '<figure class="jbg-cv"><img src="' + esc(p.cover) + '" alt="' + esc(t(p.alt)) + '" fetchpriority="high"></figure>' +
-      '<article class="jbg-r"><header class="jbg-ah"><a class="bk" href="' + (EN ? "/en" : "") + '/blogs">' + L("← المدونة", "← Blog").replace(EN ? "" : "←", EN ? "" : "→") + "</a><h1>" + esc(t(p.title)) + '</h1><div class="jbg-meta"><time datetime="' + p.published + '">' + fmtDate(p.published) + "</time><span>·</span><span>" + L(mins + " دقائق قراءة", mins + " min read") + '</span></div><p class="jbg-lead">' + esc(t(p.snippet)) + '</p></header><div class="jbg-b">' + body + "</div>" + cta() +
+    h.innerHTML = '<article class="jbg-r"><div class="jbg-ah"><a class="bk" href="' + (EN ? "/en" : "") + '/blogs">' + L("→ المدونة", "← Blog") + "</a><h1>" + esc(t(p.title)) + '</h1><div class="jbg-meta"><time datetime="' + p.published + '">' + fmtDate(p.published) + "</time><span>·</span><span>" + L(mins + " دقائق قراءة", mins + " min read") + '</span></div></div><figure class="jbg-cv"><img src="' + esc(p.cover) + '" alt="' + esc(t(p.alt)) + '" fetchpriority="high"></figure><p class="jbg-lead">' + esc(t(p.snippet)) + '</p><div class="jbg-b">' + body + "</div>" + cta() +
       (others.length ? '<section class="jbg-more"><h2>' + L("مقالات أخرى", "More articles") + '</h2><div class="jbg-g">' + others.map(card).join("") + "</div></section>" : "") + "</article>";
   }
   function genericArticle() {
@@ -3160,30 +3164,35 @@ try {
       sameAs: [GBP, "https://www.instagram.com/jarss_sa"] }, "jbg-ld-local");
   }
 
-  /* ===== آراء عملائنا في الرئيسية (تظهر عند 3 تقييمات أو أكثر، بدون أي Schema) ===== */
+  /* ===== الرئيسية: «من المدونة» + «آراء عملائنا» (بدون أي Schema للتقييمات) ===== */
+  function homeAnchor() { return D.getElementById("jh-nl") || D.querySelector("footer"); }
+  function homeBlog(data) {
+    if (P !== "/" || D.getElementById("jbg-hb")) return;
+    var posts = (data.posts || []).slice().sort(function (a, b) { return a.published < b.published ? 1 : -1; }).slice(0, 3);
+    var an = homeAnchor(); if (!posts.length || !an) return;
+    css(BASE_CSS.replace(/^"html\.jbg-on[^"]*"\s*\+\s*/, ""), "jbg-css-home");
+    var s = D.createElement("section"); s.id = "jbg-hb"; s.className = "jbg-sec";
+    s.innerHTML = '<div class="jbg-w"><div class="jbg-top"><div><span class="jbg-ey">' + L("مدونة جارسس", "JARSS Journal") + '</span><h2 class="t">' + L("من المدونة", "From the blog") + '</h2></div><a class="all" href="' + (EN ? "/en" : "") + '/blogs">' + L("كل المقالات", "All articles") + '</a></div><div class="jbg-g">' + posts.map(card).join("").replace(/<h2>/g, "<h3>").replace(/<\/h2>/g, "</h3>") + "</div></div>";
+    an.parentNode.insertBefore(s, D.getElementById("jbg-rv") || an);
+  }
   function testimonials(data) {
-    if (P !== "/") return;
+    if (P !== "/" || D.getElementById("jbg-rv")) return;
+    var an = homeAnchor(); if (!an) return;
+    css(BASE_CSS.replace(/^"html\.jbg-on[^"]*"\s*\+\s*/, ""), "jbg-css-home");
+    css("#jbg-rv .rg{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:760px){#jbg-rv .rg{grid-template-columns:repeat(3,1fr)}}#jbg-rv blockquote{margin:0;padding:22px;background:#fff;border:1px solid rgba(19,80,41,.12);border-radius:22px;display:flex;flex-direction:column;gap:12px}#jbg-rv .st{color:#B49A70;letter-spacing:2px;font-size:16px}#jbg-rv blockquote p{margin:0;font-size:15px;line-height:1.9;color:#2E4034}#jbg-rv cite{font-style:normal;font-size:14px;font-weight:800;color:#12261A;margin-top:auto}#jbg-rv .gb{margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}#jbg-rv .note{margin:6px 0 0;font-size:15px;line-height:1.9;color:#4B5D50;max-width:560px}", "jbg-rv-css");
     var list = (data.reviews || []).filter(function (r) { return r && r.text && r.name && r.rating >= 4; });
-    if (list.length < 3 || D.getElementById("jbg-rv")) return;
-    css(
-      "#jbg-rv{background:#F3EEE3;padding:64px 0;font-family:" + F + ";color:#1F2A22}#jbg-rv *{box-sizing:border-box;font-family:" + F + "}#jbg-rv .in{width:min(1160px,100% - 40px);margin:0 auto}" +
-      "#jbg-rv h2{margin:12px 0 30px;font-size:clamp(26px,4vw,36px);color:#0D3820;font-weight:700}#jbg-rv .ey{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:#A8884A}#jbg-rv .ey:before{content:'';width:32px;height:1px;background:#C8A96A}" +
-      "#jbg-rv .g{display:grid;gap:18px}@media(min-width:760px){#jbg-rv .g{grid-template-columns:repeat(3,1fr)}}#jbg-rv blockquote{margin:0;padding:26px 24px;background:#FBF8F1;border:1px solid rgba(13,56,32,.12);display:flex;flex-direction:column;gap:14px}" +
-      "#jbg-rv .st{color:#C8A96A;letter-spacing:3px;font-size:15px}#jbg-rv p{margin:0;font-size:15.5px;line-height:1.9;color:#33433A}#jbg-rv cite{font-style:normal;font-size:14px;font-weight:600;color:#0D3820;margin-top:auto}" +
-      "#jbg-rv .bt{display:inline-flex;margin-top:28px;padding:14px 24px;border:1px solid #0D3820;color:#0D3820!important;font-size:15px;font-weight:600;text-decoration:none!important;transition:background .25s,color .25s}#jbg-rv .bt:hover{background:#0D3820;color:#F3EEE3!important}", "jbg-rv-css");
-    var s = D.createElement("section"); s.id = "jbg-rv";
-    s.innerHTML = '<div class="in"><div class="ey">' + L("آراء عملائنا", "What our clients say") + "</div><h2>" + L("ثقة نعتز بها", "Trust we are proud of") + '</h2><div class="g">' +
-      list.slice(0, 3).map(function (r) { var nm = String(r.name).trim().split(/\s+/)[0]; return '<blockquote><span class="st" aria-label="' + r.rating + '/5">' + "★★★★★".slice(0, Math.round(r.rating)) + "</span><p>" + esc(r.text) + "</p><cite>" + esc(nm) + "</cite></blockquote>"; }).join("") +
-      '</div><a class="bt" href="' + GBP + '" target="_blank" rel="noopener">' + L("اقرأ تقييماتنا في قوقل", "Read our Google reviews") + "</a></div>";
-    var anchor = D.getElementById("jh-nl") || D.querySelector("footer");
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(s, anchor);
+    var s = D.createElement("section"); s.id = "jbg-rv"; s.className = "jbg-sec";
+    var cards = list.length >= 3 ? '<div class="rg">' + list.slice(0, 3).map(function (r) { var nm = String(r.name).trim().split(/\s+/)[0]; return '<blockquote><span class="st" aria-label="' + r.rating + '/5">' + "★★★★★".slice(0, Math.round(r.rating)) + "</span><p>" + esc(r.text) + "</p><cite>" + esc(nm) + "</cite></blockquote>"; }).join("") + "</div>" : '<p class="note">' + L("تجربتك تهمنا، وتقييمك يساعد غيرك يختار بثقة.", "Your experience matters, and your review helps others choose with confidence.") + "</p>";
+    s.innerHTML = '<div class="jbg-w"><div class="jbg-top"><div><span class="jbg-ey">' + L("آراء عملائنا", "Client reviews") + '</span><h2 class="t">' + L("آراء عملائنا", "What our clients say") + "</h2></div></div>" + cards +
+      '<div class="gb"><a class="jbg-btn" href="' + GBP + '" target="_blank" rel="noopener">' + L("اقرأ تقييماتنا في قوقل", "Read our Google reviews") + '</a><a class="jbg-btn o" href="' + GREV + '" target="_blank" rel="noopener">' + L("قيّمنا في قوقل", "Rate us on Google") + "</a></div></div>";
+    an.parentNode.insertBefore(s, an);
   }
 
   /* ===== «قيّمنا في قوقل» في صفحة تواصل معنا ===== */
   function contactRate() {
     if (!/^\/pages\/(contact-us|business-services)$/.test(P) || D.getElementById("jbg-rate")) return;
     var main = D.querySelector("main"); if (!main) return;
-    css("#jbg-rate{width:min(720px,100% - 40px);margin:28px auto 48px;padding:22px 24px;border:1px solid rgba(13,56,32,.14);background:#FBF8F1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:" + F + "}#jbg-rate p{margin:0;font-size:15.5px;color:#33433A}#jbg-rate a{padding:12px 22px;background:#0D3820;color:#F3EEE3!important;font-size:14.5px;font-weight:600;text-decoration:none!important}", "jbg-rate-css");
+    css("#jbg-rate{width:min(760px,100% - 32px);margin:28px auto 48px;padding:20px 22px;border:1px solid rgba(19,80,41,.12);border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}#jbg-rate p{margin:0;font-size:15.5px;color:#33433A}#jbg-rate a{padding:12px 22px;border-radius:14px;background:linear-gradient(135deg,#135029,#0D3820);color:#fff!important;font-size:14.5px;font-weight:700;text-decoration:none!important}", "jbg-rate-css");
     var d = D.createElement("div"); d.id = "jbg-rate";
     d.innerHTML = "<p>" + L("تجربتك معنا تهمنا.", "Your experience matters to us.") + '</p><a href="' + GREV + '" target="_blank" rel="noopener">' + L("قيّمنا في قوقل", "Rate us on Google") + "</a>";
     main.appendChild(d);
@@ -3197,6 +3206,10 @@ try {
     if (m) {
       get(DATA + "blog.json").then(function (d) { if (m[1]) article(d, decodeURIComponent(m[1])); else blogList(d); }).catch(function () { if (m[1]) genericArticle(); });
     }
-    if (P === "/") get(DATA + "reviews.json").then(testimonials).catch(function () {});
+    if (P === "/") {
+      var hb = function () { get(DATA + "blog.json").then(homeBlog).catch(function () {}); };
+      var rv = function () { get(DATA + "reviews.json").then(testimonials).catch(function () { testimonials({}); }); };
+      setTimeout(function () { rv(); hb(); }, 900);
+    }
   });
 })();
