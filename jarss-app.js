@@ -3252,7 +3252,6 @@ try {
     try { pwa(); } catch (e) {}
     try { navLinks(); setTimeout(navLinks, 1500); } catch (e) {}
     try { localBusiness(); } catch (e) {}
-    try { contactRate(); } catch (e) {}
     var m = P.match(/^\/blogs(?:\/([^\/?#]+))?$/);
     if (m) {
       get(DATA + "blog.json").then(function (d) { if (m[1]) article(d, decodeURIComponent(m[1])); else blogList(d); }).catch(function () { if (m[1]) genericArticle(); });
