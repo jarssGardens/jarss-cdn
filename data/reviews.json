@@ -1,1 +1,18 @@
-{"reviews": []}
+{
+ "reviews": [
+  {
+   "name": "Abdulrahman",
+   "rating": 5,
+   "text": "تستحقون الشكر على الجوده والتعامل الاكثر من رائع",
+   "date": "2026-12-20"
+  },
+  {
+   "name": "waleed",
+   "rating": 5,
+   "text": "نباتاتهم روعة وسعرهم الاحسن بالسوق وخدمة ممتازه",
+   "date": "2026-12-20"
+  }
+ ],
+ "source": "Google Business Profile",
+ "updated": "2026-12-22"
+}

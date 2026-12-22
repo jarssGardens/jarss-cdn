@@ -3182,15 +3182,15 @@ try {
     if (P !== "/" || D.getElementById("jbg-rv")) return;
     var an = homeAnchor(); if (!an) return;
     css(BASE_CSS.replace(/^"html\.jbg-on[^"]*"\s*\+\s*/, ""), "jbg-css-home");
-    css("#jbg-rv .rg{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:760px){#jbg-rv .rg{grid-template-columns:repeat(3,1fr)}}#jbg-rv blockquote{margin:0;padding:22px;background:#fff;border:1px solid rgba(19,80,41,.12);border-radius:22px;display:flex;flex-direction:column;gap:12px}#jbg-rv .st{color:#B49A70;letter-spacing:2px;font-size:16px}#jbg-rv blockquote p{margin:0;font-size:15px;line-height:1.9;color:#2E4034}#jbg-rv cite{font-style:normal;font-size:14px;font-weight:800;color:#12261A;margin-top:auto}#jbg-rv .gb{margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}#jbg-rv .jbg-ft.gb{display:flex}#jbg-rv .note{margin:6px 0 0;font-size:15px;line-height:1.9;color:#4B5D50;max-width:560px}", "jbg-rv-css");
+    css("#jbg-rv .rg{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:760px){#jbg-rv .rg{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));max-width:calc(var(--n,3) * 380px);margin-inline:auto}}#jbg-rv blockquote{margin:0;padding:22px;background:#fff;border:1px solid rgba(19,80,41,.12);border-radius:22px;display:flex;flex-direction:column;gap:12px}#jbg-rv .st{color:#B49A70;letter-spacing:2px;font-size:16px}#jbg-rv blockquote p{margin:0;font-size:15px;line-height:1.9;color:#2E4034}#jbg-rv cite{font-style:normal;font-size:14px;font-weight:800;color:#12261A;margin-top:auto}#jbg-rv .gb{margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}#jbg-rv .jbg-ft.gb{display:flex}#jbg-rv .note{margin:6px 0 0;font-size:15px;line-height:1.9;color:#4B5D50;max-width:560px}", "jbg-rv-css");
     var list = (data.reviews || []).filter(function (r) { return r && r.text && r.name && r.rating >= 4; });
     var s = D.createElement("section"); s.id = "jbg-rv"; s.className = "jbg-sec";
-    var cards = list.length >= 3 ? '<div class="rg">' + list.slice(0, 3).map(function (r) { var nm = String(r.name).trim().split(/\s+/)[0]; return '<blockquote><span class="st" aria-label="' + r.rating + '/5">' + "★★★★★".slice(0, Math.round(r.rating)) + "</span><p>" + esc(r.text) + "</p><cite>" + esc(nm) + "</cite></blockquote>"; }).join("") + "</div>" : '<p class="note">' + L("تجربتك تهمنا، وتقييمك يساعد غيرك يختار بثقة.", "Your experience matters, and your review helps others choose with confidence.") + "</p>";
+    var cards = list.length >= 1 ? '<div class="rg" style="--n:' + Math.min(list.length, 3) + '">' + list.slice(0, 6).map(function (r) { var nm = String(r.name).trim().split(/\s+/)[0]; return '<blockquote><span class="st" aria-label="' + r.rating + '/5">' + "★★★★★".slice(0, Math.round(r.rating)) + "</span><p>" + esc(r.text) + "</p><cite>" + esc(nm) + "</cite></blockquote>"; }).join("") + "</div>" : '<p class="note">' + L("تجربتك تهمنا، وتقييمك يساعد غيرك يختار بثقة.", "Your experience matters, and your review helps others choose with confidence.") + "</p>";
     var G = '<svg class="gl" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
-    s.innerHTML = (list.length >= 3 ? '<div class="jbg-w"><div class="jbg-hc"><span class="jbg-ey">' + L("تقييمات قوقل", "Google reviews") + '</span><h2 class="t">' + L("آراء عملائنا", "What our clients say") + "</h2></div>" + cards + '<div class="jbg-ft gb" style="justify-content:center">' :
+    s.innerHTML = (list.length >= 1 ? '<div class="jbg-w"><div class="jbg-hc"><span class="jbg-ey">' + L("تقييمات قوقل", "Google reviews") + '</span><h2 class="t">' + L("آراء عملائنا", "What our clients say") + "</h2></div>" + cards + '<div class="jbg-ft gb" style="justify-content:center">' :
       '<div class="jbg-pan"><div><span class="jbg-ey">' + L("تقييمات قوقل", "Google reviews") + '</span><h2 class="t">' + L("آراء عملائنا", "What our clients say") + "</h2>" + cards + '<div class="gb">') +
       '<a class="jbg-btn" href="' + GBP + '" target="_blank" rel="noopener">' + L("اقرأ تقييماتنا في قوقل", "Read our Google reviews") + '</a><a class="jbg-btn o" href="' + GREV + '" target="_blank" rel="noopener">' + L("قيّمنا في قوقل", "Rate us on Google") + "</a></div>" +
-      (list.length >= 3 ? "</div>" : '</div><div class="jbg-gv">' + G + '<span class="st">★★★★★</span><b>' + L("حدائق جارسس على خرائط قوقل", "JARSS Gardens on Google Maps") + "</b><small>" + L("الرياض", "Riyadh") + "</small></div></div>");
+      (list.length >= 1 ? "</div>" : '</div><div class="jbg-gv">' + G + '<span class="st">★★★★★</span><b>' + L("حدائق جارسس على خرائط قوقل", "JARSS Gardens on Google Maps") + "</b><small>" + L("الرياض", "Riyadh") + "</small></div></div>");
     an.parentNode.insertBefore(s, an);
   }
 
@@ -3258,7 +3258,7 @@ try {
     }
     if (P === "/") {
       var hb = function () { get(DATA + "blog.json").then(homeBlog).catch(function () {}); };
-      var rv = function () { get(DATA + "reviews.json").then(testimonials).catch(function () { testimonials({}); }); };
+      var rv = function () { get("https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/reviews.json?t=" + Math.floor(Date.now() / 36e5)).then(testimonials).catch(function () { testimonials({}); }); };
       setTimeout(function () { rv(); hb(); }, 900);
     }
   });
