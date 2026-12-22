@@ -21,12 +21,12 @@
   --jarss-primary:   #135029;
   --jarss-deep:      #0D3820;
   --jarss-secondary: #52745A;
-  --jarss-cream:     #F3EEE3;   /* خلفية الصفحة: ضباب أخضر هادئ */
+  --jarss-cream:     #F2F6EE;   /* خلفية الصفحة: ضباب أخضر هادئ */
   --jarss-text:      #252B26;
   --jarss-muted:     #737B72;
-  --jarss-border:    #E6DFD2;
+  --jarss-border:    #DFE7D9;
   --jarss-gold:      #B49A70;
-  --jarss-lime:      #E9DFC9;
+  --jarss-lime:      #D7F171;
 
   /* أيقونة السلة (الهيدر) */
   --jarss-cart-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3h2l2.2 12.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6'/%3E%3Ccircle cx='10' cy='20' r='1'/%3E%3Ccircle cx='19' cy='20' r='1'/%3E%3C/svg%3E");
@@ -2505,7 +2505,3 @@ html.jl-done #jl-pf{opacity:0;transform:translateY(-12px)}
 @media (max-width:600px){#jl-pf img{width:84px}#jl-pf b{font-size:13px;letter-spacing:.45em}#jl-pf i{width:140px}}
 /* v28: شاشة الافتتاح تغطي كامل شاشة الجوال حتى خلف شريط المتصفح */
 html::after{inset:-20vh 0!important}
-
-/* ===== v47: لوحة الكريمي والبيج الموحدة (من أيقونات البروفايل) ===== */
-html.jz-cats .grid > a[data-jz-cat], html.jz-cats .grid > a[data-jz-cat] * { --t1:#F7F4EE !important; --t2:#EDE6D8 !important; --s:#6B5532 !important; --a:#C8A96A !important; --g:#B49A70 !important; }
-html.jz-cats .grid > a[data-jz-cat] { background:#F7F4EE !important; border:1px solid #E6DFD2 !important; }
