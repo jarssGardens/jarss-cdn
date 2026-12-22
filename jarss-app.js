@@ -2881,7 +2881,7 @@ try {
         '<div class="rows rv">' +
           '<a href="tel:+966555680472"><i>' + I.phone + '</i><span><small>' + L("الجوال وواتساب", "Mobile & WhatsApp") + '</small><b dir="ltr">+966 55 568 0472</b></span></a>' +
           '<a href="mailto:info@jarss.sa"><i>' + I.mail + '</i><span><small>' + L("البريد الإلكتروني", "Email") + '</small><b>info@jarss.sa</b></span></a>' +
-          '<div><i>' + I.pin + '</i><span><small>' + L("العنوان", "Address") + '</small><b>' + L("الرياض، حي العقيق، طريق الأمير محمد بن سلمان", "Al Aqiq, Prince Mohammed bin Salman Rd, Riyadh") + '</b></span></div>' +
+          '<div><i>' + I.pin + '</i><span><small>' + L("العنوان", "Address") + '</small><b>' + L("الرياض، المملكة العربية السعودية", "Riyadh, Saudi Arabia") + '</b></span></div>' +
           '<a href="/"><i>' + I.globe + '</i><span><small>' + L("المتجر الإلكتروني", "Online store") + '</small><b>www.jarss.sa</b></span></a>' +
           '<a href="https://www.instagram.com/jarss_sa" target="_blank" rel="noopener"><i>' + I.ig + '</i><span><small>' + L("حساباتنا", "Social") + '</small><b>@JARSS_sa</b></span></a>' +
         "</div></div></section>" +
@@ -2962,7 +2962,7 @@ try {
         '<div class="rows rv">' +
           '<a href="tel:+966555680472"><i>' + I.phone + '</i><span><small>الجوال وواتساب</small><b>+966 55 568 0472</b></span></a>' +
           '<a href="mailto:info@jarss.sa"><i>' + I.mail + '</i><span><small>البريد الإلكتروني</small><b>info@jarss.sa</b></span></a>' +
-          '<div><i>' + I.pin + '</i><span><small>العنوان</small><b>الرياض، حي العقيق، طريق الأمير محمد بن سلمان</b></span></div>' +
+          '<div><i>' + I.pin + '</i><span><small>العنوان</small><b>الرياض، المملكة العربية السعودية</b></span></div>' +
           '<a href="/"><i>' + I.globe + '</i><span><small>المتجر الإلكتروني</small><b>www.jarss.sa</b></span></a>' +
           '<a href="https://www.instagram.com/jarss_sa" target="_blank" rel="noopener"><i>' + I.ig + '</i><span><small>حساباتنا</small><b>@JARSS_sa</b></span></a>' +
         "</div></div></section>" +
@@ -3162,8 +3162,7 @@ try {
     if (P !== "/") return;
     ld({ "@context": "https://schema.org", "@type": ["LocalBusiness", "GardenStore"], "@id": ORIGIN + "/#business", hasMap: GBP, identifier: { "@type": "PropertyValue", propertyID: "Google Place ID", value: "ChIJ3YuBY8lsRI4REQf4d936oS4" }, name: "حدائق جارسس | JARSS Gardens", url: ORIGIN, logo: LOGO_PNG, image: LOGO_PNG,
       telephone: "+966555680472", email: "Info@jarss.sa",
-      address: { "@type": "PostalAddress", addressLocality: "Riyadh", addressRegion: "Riyadh", addressCountry: "SA" },
-      openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "23:00" }],
+      address: { "@type": "PostalAddress", addressLocality: "الرياض", addressRegion: "منطقة الرياض", addressCountry: "SA" }, areaServed: { "@type": "City", name: "الرياض" },
       sameAs: [GBP, "https://www.instagram.com/jarss_sa"] }, "jbg-ld-local");
   }
 
