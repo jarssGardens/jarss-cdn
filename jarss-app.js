@@ -3053,7 +3053,7 @@ try {
   var ORIGIN = "https://jarss.sa";
   var WA = "966555680472", GBP = "https://maps.google.com/maps?cid=3360242626102560529", GREV = "https://g.page/r/CREH-Hfd-qEuECA/review";
   var SRC = (function () { var s = D.querySelector('script[src*="jarss-cdn"]'); return s ? s.src : ""; })();
-  var DATA = SRC ? SRC.replace(/jarss-app\.js.*$/, "") + "data/" : "https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/";
+  var DATA = SRC ? SRC.replace(/jarss-app(\.min)?\.js.*$/, "") + "data/" : "https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/";
   var LOGO_PNG = "https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/logo.png";
   function L(a, e) { return EN ? e : a; }
   function onReady(fn) { if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", fn); else fn(); }
