@@ -3163,6 +3163,7 @@ try {
     ld({ "@context": "https://schema.org", "@type": ["LocalBusiness", "GardenStore"], "@id": ORIGIN + "/#business", hasMap: GBP, identifier: { "@type": "PropertyValue", propertyID: "Google Place ID", value: "ChIJ3YuBY8lsRI4REQf4d936oS4" }, name: "حدائق جارسس | JARSS Gardens", url: ORIGIN, logo: LOGO_PNG, image: LOGO_PNG,
       telephone: "+966555680472", email: "Info@jarss.sa",
       address: { "@type": "PostalAddress", addressLocality: "الرياض", addressRegion: "منطقة الرياض", addressCountry: "SA" }, areaServed: { "@type": "City", name: "الرياض" },
+      openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "23:00" }],
       sameAs: [GBP, "https://www.instagram.com/jarss_sa"] }, "jbg-ld-local");
   }
 
