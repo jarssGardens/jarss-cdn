@@ -3249,6 +3249,8 @@ try {
 
   onReady(function () {
     try { pwa(); } catch (e) {}
+    /* صفحات فاضية أو خدمية ما تنفع في البحث: noindex (Soft 404 في Search Console) */
+    try { if (/^\/(brands|pages\/newsletter)$/.test(P)) { var mr = D.querySelector('meta[name="robots"]'); if (!mr) { mr = D.createElement("meta"); mr.name = "robots"; D.head.appendChild(mr); } mr.content = "noindex, follow"; } } catch (e) {}
     try { navLinks(); setTimeout(navLinks, 1500); } catch (e) {}
     try { localBusiness(); } catch (e) {}
     var m = P.match(/^\/blogs(?:\/([^\/?#]+))?$/);
