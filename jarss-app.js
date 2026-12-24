@@ -3271,3 +3271,62 @@ try {
     }
   });
 })();
+
+/* ===== v57: تحسين أقسام الرئيسية: آراء العملاء، المدونة، كيف نعمل (مسافات أقل، جوال وكمبيوتر) ===== */
+(function () {
+  if (document.getElementById("jx-v57")) return;
+  var c =
+    /* المسافات بين الأقسام */
+    "#jbg-hb.jbg-sec,#jbg-rv.jbg-sec{padding:clamp(22px,3.6vw,40px) 16px 0!important}" +
+    "#jbg-rv{padding-bottom:clamp(22px,3.6vw,40px)!important}" +
+    "#jbg-hb .jbg-hc,#jbg-rv .jbg-hc{margin-bottom:18px!important}" +
+    ".jh-sec.jh-steps{padding-top:clamp(18px,3vw,34px)!important;padding-bottom:clamp(18px,3vw,34px)!important}" +
+
+    /* آراء العملاء: شريط أخضر بهوية جارسس */
+    "#jbg-rv .jbg-w{position:relative;max-width:1160px;margin:0 auto;padding:clamp(26px,4vw,44px) clamp(16px,3.4vw,40px);border-radius:28px;background:radial-gradient(120% 140% at 100% 0,#1B6234 0,#135029 45%,#0D3820 100%);color:#F3EEDF;overflow:hidden}" +
+    "#jbg-rv .jbg-w:after{content:'';position:absolute;inset:auto -60px -80px auto;width:260px;height:260px;border-radius:50%;border:1px solid rgba(208,178,120,.22);pointer-events:none}" +
+    "#jbg-rv .jbg-hc .jbg-ey{color:#D8BE86}#jbg-rv .jbg-hc .jbg-ey:before,#jbg-rv .jbg-hc .jbg-ey:after{background:#B08A45}" +
+    "#jbg-rv h2.t{color:#FFFDF6!important}" +
+    "#jbg-rv blockquote{position:relative;background:rgba(255,255,255,.06)!important;border:1px solid rgba(216,190,134,.28)!important;border-radius:20px!important;padding:22px 22px 18px!important;gap:10px!important;backdrop-filter:blur(2px)}" +
+    "#jbg-rv blockquote:before{content:'\\201D';position:absolute;inset-inline-end:16px;top:4px;font:700 64px/1 Georgia,serif;color:rgba(216,190,134,.35)}" +
+    "#jbg-rv blockquote p{color:#F3EEDF!important;font-size:15.5px!important;line-height:1.95!important}" +
+    "#jbg-rv .st{color:#D8BE86!important;font-size:15px!important}" +
+    "#jbg-rv cite{color:#FFFDF6!important;font-weight:700!important;padding-top:10px;border-top:1px solid rgba(216,190,134,.2)}" +
+    "#jbg-rv .dots i{background:rgba(243,238,223,.3)!important}#jbg-rv .dots i.on{background:#D8BE86!important}" +
+    "#jbg-rv .jbg-btn{background:#F3EEDF!important;color:#0D3820!important;box-shadow:none!important;height:46px!important}" +
+    "#jbg-rv .jbg-btn.o{background:transparent!important;color:#F3EEDF!important;border:1px solid rgba(243,238,223,.45)!important}" +
+    "@media(max-width:759px){#jbg-rv .rg>blockquote{flex-basis:86%!important}#jbg-rv .jbg-w{border-radius:22px}}" +
+
+    /* المدونة: بطاقات أخف وصورة تملأ الإطار */
+    "#jbg-hb .jbg-c{border-radius:20px!important}" +
+    "#jbg-hb .jbg-c figure{aspect-ratio:16/10!important;background:#EEF3EC!important}" +
+    "#jbg-hb .jbg-c img{object-fit:cover!important}" +
+    "#jbg-hb .jbg-c div{padding:16px 18px 18px!important;gap:6px!important}" +
+    "#jbg-hb .jbg-c h3{font-size:17px!important}" +
+    "#jbg-hb .jbg-c span{display:inline-flex;align-items:center;gap:6px}" +
+    "@media(min-width:900px){#jbg-hb .jbg-g.one .jbg-c{max-height:340px}#jbg-hb .jbg-g.one figure{flex:0 0 46%!important;aspect-ratio:auto!important}#jbg-hb .jbg-g.one .jbg-c div{padding:28px 32px!important}}" +
+    "#jbg-hb .jbg-ft{margin-top:16px!important}" +
+
+    /* كيف نعمل: خط زمني مضغوط */
+    ".jh-steps .jh-sgrid{gap:12px!important}" +
+    ".jh-steps .jh-step{padding:20px 18px!important;border-radius:20px!important;text-align:start!important;display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:6px;align-items:center}" +
+    ".jh-steps .jh-step .jh-sic{grid-row:1;grid-column:1;width:44px!important;height:44px!important;margin:0!important}" +
+    ".jh-steps .jh-step h3{grid-row:1;grid-column:2;margin:0!important;font-size:16.5px!important}" +
+    ".jh-steps .jh-step p{grid-row:2;grid-column:1/-1;margin:0!important;font-size:14px!important;line-height:1.85!important}" +
+    ".jh-steps .jh-step .jh-sn{position:absolute;inset-inline-end:16px;top:14px;font-size:12px!important;color:#B08A45!important;margin:0!important}" +
+    ".jh-steps .jh-step{position:relative}" +
+    ".jh-steps .jh-hd{margin-bottom:18px!important}" +
+    "@media(max-width:759px){.jh-steps .jh-sgrid{grid-template-columns:1fr!important}.jh-steps .jh-step{padding:16px!important}}";
+  var s = document.createElement("style");
+  s.id = "jx-v57";
+  s.textContent = c;
+  (document.head || document.documentElement).appendChild(s);
+})();
+
+/* v57b: مقالين في الرئيسية = عمودين في الوسط */
+(function () {
+  if (document.getElementById("jx-v57b")) return;
+  var s = document.createElement("style"); s.id = "jx-v57b";
+  s.textContent = "@media(min-width:640px){#jbg-hb .jbg-g:has(>a:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:800px;margin-inline:auto}}";
+  (document.head || document.documentElement).appendChild(s);
+})();
