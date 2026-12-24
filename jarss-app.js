@@ -3330,3 +3330,27 @@ try {
   s.textContent = "@media(min-width:640px){#jbg-hb .jbg-g:has(>a:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:800px;margin-inline:auto}}";
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* ===== v58: بطاقات المدونة: الصورة كاملة بدون قص، وبطاقة أفقية مدمجة في الجوال ===== */
+(function () {
+  if (document.getElementById("jx-v58")) return;
+  var c =
+    "#jbg-hb .jbg-c figure{background:linear-gradient(160deg,#F4F7F1,#E6EEE2)!important;display:flex;align-items:center;justify-content:center}" +
+    "#jbg-hb .jbg-c img{object-fit:contain!important;padding:10px;mix-blend-mode:multiply}" +
+    "#jbg-hb .jbg-c time{color:#8C6A2F!important;font-weight:600}" +
+    "@media(max-width:639px){" +
+      "#jbg-hb .jbg-g{gap:12px!important}" +
+      "#jbg-hb .jbg-c{flex-direction:row!important;align-items:stretch;min-height:150px;border-radius:18px!important}" +
+      "#jbg-hb .jbg-c figure{flex:0 0 38%!important;aspect-ratio:auto!important;border-bottom:0!important;border-inline-start:1px solid rgba(19,80,41,.08)}" +
+      "#jbg-hb .jbg-c img{padding:0!important;object-fit:cover!important}" +
+      "#jbg-hb .jbg-c div{padding:14px 14px 12px!important;gap:4px!important}" +
+      "#jbg-hb .jbg-c time{font-size:11.5px!important}" +
+      "#jbg-hb .jbg-c h3{font-size:15px!important;line-height:1.55!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}" +
+      "#jbg-hb .jbg-c p{display:none!important}" +
+      "#jbg-hb .jbg-c span{font-size:13px!important}" +
+    "}";
+  var s = document.createElement("style");
+  s.id = "jx-v58";
+  s.textContent = c;
+  (document.head || document.documentElement).appendChild(s);
+})();
