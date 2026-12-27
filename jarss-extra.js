@@ -197,3 +197,16 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
   try { var tm; new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(run, 150); }).observe(document.documentElement, { childList: true, subtree: true, characterData: false }); } catch (e) {}
 })();
+
+/* v69: company profile page is public now (Abdullah 27/12): index, follow */
+(function () {
+  if (!/\/pages\/profile\/?$/.test(location.pathname)) return;
+  function fix() {
+    try {
+      var m = document.querySelector('meta[name="robots"]');
+      if (!m) { m = document.createElement("meta"); m.name = "robots"; document.head.appendChild(m); }
+      if (m.content !== "index, follow") m.content = "index, follow";
+    } catch (e) {}
+  }
+  fix(); [300, 1000, 2500, 5000].forEach(function (t) { setTimeout(fix, t); });
+})();
