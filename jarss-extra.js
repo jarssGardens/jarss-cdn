@@ -90,6 +90,10 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       "#jbg-hb .jd65-dots i.on{width:18px;background:#135029}" +
     "}" +
     "@media(min-width:640px){#jbg-hb .jd65-dots{display:none}}" +
+    "#jbg-hb .jbg-hc p{display:none!important}" +
+    "#jbg-hb.jbg-sec{padding-top:clamp(14px,2.4vw,26px)!important}" +
+    "#jbg-hb .jbg-hc{margin-bottom:12px!important}#jbg-hb .jbg-hc h2{margin-bottom:0!important}" +
+    "@media(max-width:639px){#jbg-hb .jbg-g{gap:10px!important;padding-top:2px!important;padding-bottom:10px!important}#jbg-hb .jbg-c{flex-basis:80%!important}}" +
     "@media(prefers-reduced-motion:no-preference){" +
       "#jbg-hb.jd65-js .jbg-c{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s}" +
       "#jbg-hb.jd65-in .jbg-c{opacity:1;transform:none}" +
