@@ -130,3 +130,53 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   var n = 0;
   (function go() { if (setup() || ++n > 40) return; setTimeout(go, 300); })();
 })();
+/* v67: شريط زد العلوي (كود JARSS): الضغط عليه ينسخ الكود ويطلع «تم نسخ الكود» */
+(function () {
+  if (window.__jx67) return; window.__jx67 = 1;
+  var EN = document.documentElement.lang === "en" || /^\/en(-[a-z]{2})?\//.test(location.pathname);
+  var st = document.createElement("style"); st.id = "jx-v67";
+  st.textContent = ".jd67-bar{cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+    ".jd67-t{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-8px);z-index:2147483000;background:#135029;color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 12px 30px -12px rgba(13,56,32,.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}" +
+    ".jd67-t.on{opacity:1;transform:translate(-50%,0)}";
+  (document.head || document.documentElement).appendChild(st);
+  function toast(msg) {
+    var t = document.querySelector(".jd67-t");
+    if (!t) { t = document.createElement("div"); t.className = "jd67-t"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, 1800);
+  }
+  function copy() {
+    var ok = function () { toast(EN ? "Code JARSS copied" : "تم نسخ الكود JARSS"); };
+    try { navigator.clipboard.writeText("JARSS").then(ok, fallback); } catch (e) { fallback(); }
+    function fallback() { var a = document.createElement("textarea"); a.value = "JARSS"; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (x) {} a.remove(); ok(); }
+  }
+  function find() {
+    var vw = window.innerWidth, best = null;
+    var els = document.body ? document.body.querySelectorAll("div,section,aside,a,p,span") : [];
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i]; if (e.closest("main,footer,#jbg-rv,#jbg-hb,#jh-top,#jh-bottom")) continue;
+      if ((e.textContent || "").indexOf("JARSS") < 0 || e.textContent.length > 400) continue;
+      var r = e.getBoundingClientRect(); if (r.top > 260 || r.height > 140 || r.width < vw * 0.55) continue;
+      if (!/JARSS\)?/.test(e.textContent) || !/199/.test(e.textContent)) continue;
+      best = e; /* آخر عنصر مطابق يكون الأعمق؛ نطلع لأوسع حاوية مطابقة */
+    }
+    if (!best) return null;
+    var p = best;
+    while (p.parentElement && p.parentElement !== document.body) {
+      var r2 = p.parentElement.getBoundingClientRect();
+      if (r2.height > 140 || r2.top > 260) break;
+      p = p.parentElement;
+    }
+    return p;
+  }
+  var n = 0;
+  (function go() {
+    var bar = find();
+    if (bar && !bar.classList.contains("jd67-bar")) {
+      bar.classList.add("jd67-bar");
+      bar.setAttribute("title", EN ? "Tap to copy the code" : "اضغط لنسخ الكود");
+      bar.addEventListener("click", function (ev) { if (ev.target.closest("a[href]") && !/JARSS/.test(ev.target.textContent)) return; ev.preventDefault(); copy(); });
+      return;
+    }
+    if (++n < 30) setTimeout(go, 400);
+  })();
+})();
