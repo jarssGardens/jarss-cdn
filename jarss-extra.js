@@ -72,3 +72,57 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   var k = 0;
   (function go() { if (tweak() || ++k > 40) return; setTimeout(go, 300); })();
 })();
+/* v65: المقالات في الرئيسية: كاروسيل في الجوال + ظهور تفاعلي لما يوصلها العميل (بنفس ثيم المتجر) */
+(function () {
+  if (document.getElementById("jx-v65")) return;
+  var st = document.createElement("style"); st.id = "jx-v65";
+  st.textContent =
+    "@media(max-width:639px){" +
+      "#jbg-hb .jbg-g{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px!important;padding:4px 16px 16px!important;margin-inline:-16px!important;scrollbar-width:none}" +
+      "#jbg-hb .jbg-g::-webkit-scrollbar{display:none}" +
+      "#jbg-hb .jbg-c{flex:0 0 78%!important;flex-direction:column!important;scroll-snap-align:center;min-height:0!important}" +
+      "#jbg-hb .jbg-c figure{flex:none!important;aspect-ratio:4/3!important;border-inline-start:0!important;overflow:hidden}" +
+      "#jbg-hb .jbg-c img{object-fit:cover!important;width:100%!important;height:100%!important;padding:0!important}" +
+      "#jbg-hb .jbg-c div{padding:14px 16px!important}" +
+      "#jbg-hb .jbg-c h3{-webkit-line-clamp:2!important;min-height:3.1em}" +
+      "#jbg-hb .jd65-dots{display:flex;justify-content:center;gap:6px;margin:2px 0 4px}" +
+      "#jbg-hb .jd65-dots i{width:6px;height:6px;border-radius:99px;background:rgba(19,80,41,.2);transition:all .3s}" +
+      "#jbg-hb .jd65-dots i.on{width:18px;background:#135029}" +
+    "}" +
+    "@media(min-width:640px){#jbg-hb .jd65-dots{display:none}}" +
+    "@media(prefers-reduced-motion:no-preference){" +
+      "#jbg-hb.jd65-js .jbg-c{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s}" +
+      "#jbg-hb.jd65-in .jbg-c{opacity:1;transform:none}" +
+      "#jbg-hb.jd65-in .jbg-c:nth-child(2){transition-delay:.12s}#jbg-hb.jd65-in .jbg-c:nth-child(3){transition-delay:.24s}#jbg-hb.jd65-in .jbg-c:nth-child(4){transition-delay:.36s}" +
+      "#jbg-hb .jbg-c img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}" +
+      "#jbg-hb.jd65-in .jbg-c img{animation:jd65z 1.6s cubic-bezier(.2,.7,.2,1) both}" +
+      "@keyframes jd65z{from{transform:scale(1.08)}to{transform:scale(1)}}" +
+      "@media(hover:hover){#jbg-hb .jbg-c:hover img{transform:scale(1.05)}#jbg-hb .jbg-c:hover{box-shadow:0 18px 40px -24px rgba(13,56,32,.35)}}" +
+    "}";
+  (document.head || document.documentElement).appendChild(st);
+  function setup() {
+    var sec = document.getElementById("jbg-hb"); if (!sec) return false;
+    var g = sec.querySelector(".jbg-g"); if (!g || !g.children.length) return false;
+    if (sec.getAttribute("data-v65")) return true;
+    sec.setAttribute("data-v65", "1");
+    var cards = g.children;
+    if (cards.length > 1) {
+      var d = document.createElement("div"); d.className = "jd65-dots"; d.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < cards.length; i++) d.appendChild(document.createElement("i"));
+      d.firstChild.className = "on"; g.insertAdjacentElement("afterend", d);
+      g.addEventListener("scroll", function () {
+        var mid = g.getBoundingClientRect().left + g.clientWidth / 2, best = 0, bd = 1e9;
+        for (var j = 0; j < cards.length; j++) { var r = cards[j].getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - mid); if (x < bd) { bd = x; best = j; } }
+        for (var k = 0; k < d.children.length; k++) d.children[k].className = k === best ? "on" : "";
+      }, { passive: true });
+    }
+    if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      sec.classList.add("jd65-js");
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { sec.classList.add("jd65-in"); io.disconnect(); } }); }, { threshold: 0.2 });
+      io.observe(sec);
+    }
+    return true;
+  }
+  var n = 0;
+  (function go() { if (setup() || ++n > 40) return; setTimeout(go, 300); })();
+})();
