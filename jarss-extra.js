@@ -230,3 +230,55 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     }
   } catch (e) {}
 })();
+
+/* v71: honest wording (no "design" as a service) + alt for images missing it (Abdullah 27/12) */
+(function () {
+  if (window.__jarssV71) return; window.__jarssV71 = 1;
+  var R = [
+    ["تصميم وتنفيذ وصيانة باحتراف", "تنسيق وتنفيذ وصيانة باحتراف"],
+    ["تصميم وتنفيذ وصيانة للمداخل", "تنسيق وتنفيذ وصيانة للمداخل"],
+    ["نصمم المساحة الخضراء", "ننسّق المساحة الخضراء"],
+    ["من التصميم حتى آخر لمسة", "من المعاينة حتى آخر لمسة"],
+    ["من التصميم حتى الصيانة", "من التوريد حتى الصيانة"],
+    ["تصميم وتنسيق الحدائق", "تنسيق الحدائق واللاندسكيب"],
+    ["نصمّم المساحة الخارجية وننسّق نباتاتها", "ننسّق المساحة الخارجية ونختار نباتاتها"],
+    ["Professional design, build and care", "Professional landscaping, installation and care"],
+    ["Design, installation and maintenance for", "Landscaping, installation and maintenance for"],
+    ["we design, plant and care for", "we landscape, plant and care for"],
+    ["from design to the final touch", "from the site visit to the final touch"],
+    ["from design to maintenance", "from supply to maintenance"],
+    ["garden design and landscaping solutions", "garden landscaping solutions"],
+    ["Landscape design", "Garden landscaping"],
+    ["Landscape Design", "Garden Landscaping"]
+  ];
+  var EXACT = { "التصميم": "التخطيط", "Design": "Planning" };
+  var en = /^\/en(\/|$)/.test(location.pathname) || document.documentElement.lang === "en";
+  var ALT = en ? "JARSS Gardens - plants, trees and landscaping in Riyadh" : "حدائق جارسس - نباتات وأشجار وتنسيق حدائق في الرياض";
+  function fixText(root) {
+    try {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = w.nextNode())) {
+        var v = n.nodeValue; if (!v || v.length < 4 && !EXACT[v.trim()]) continue;
+        var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.nodeName)) continue;
+        var o = v;
+        for (var i = 0; i < R.length; i++) if (v.indexOf(R[i][0]) > -1) v = v.split(R[i][0]).join(R[i][1]);
+        var t = v.trim(); if (EXACT[t] && /^H[1-6]$|^B$|^STRONG$/.test(p.nodeName)) v = v.replace(t, EXACT[t]);
+        if (v !== o) n.nodeValue = v;
+      }
+    } catch (e) {}
+  }
+  function fixAlt() {
+    try {
+      var im = document.querySelectorAll("img:not([alt])");
+      for (var i = 0; i < im.length; i++) {
+        var x = im[i], box = x.closest("a,article,figure,li,section"), h = box && box.querySelector("h1,h2,h3,h4,figcaption,[class*=title],[class*=name]");
+        var t = h && (h.textContent || "").replace(/\s+/g, " ").trim();
+        x.setAttribute("alt", t && t.length < 90 ? t + (en ? " - JARSS Gardens" : " - حدائق جارسس") : ALT);
+      }
+    } catch (e) {}
+  }
+  function run() { if (document.body) { fixText(document.body); fixAlt(); } }
+  var tm, mo = new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(run, 120); });
+  function start() { run(); try { mo.observe(document.body, { childList: true, subtree: true }); setTimeout(function () { mo.disconnect(); run(); }, 8000); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
