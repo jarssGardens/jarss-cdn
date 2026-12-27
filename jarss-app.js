@@ -3354,3 +3354,141 @@ try {
   s.textContent = c;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+
+/* v59: hero cassia, gold buttons, nav merge, audience numbers off, FAQ links */
+(function(){
+var IMG='https://cdn.jsdelivr.net/gh/jarssGardens/jarss-cdn@main/data/hero-cassia.jpg';
+if(!document.getElementById('jx-v59')){var st=document.createElement('style');st.id='jx-v59';st.textContent=
+'.aigc-garses-hero img{object-fit:cover!important;object-position:center 38%!important}'+
+'.aigc-garses-hero__overlay{opacity:1!important;background:linear-gradient(270deg,rgba(9,38,21,.88) 0%,rgba(9,38,21,.6) 42%,rgba(9,38,21,.12) 85%)!important}'+
+'@media(max-width:767px){.aigc-garses-hero img{object-position:center 30%!important}.aigc-garses-hero__overlay{background:linear-gradient(0deg,rgba(9,38,21,.92) 0%,rgba(9,38,21,.55) 55%,rgba(9,38,21,.1) 100%)!important}}'+
+'html body section.aigc-garses-hero a.aigc-garses-hero__btn.aigc-garses-hero__btn--primary{background:#E2C98F!important;background-color:#E2C98F!important;color:#0D3820!important;border-color:#E2C98F!important}'+
+'html body section.aigc-garses-hero a.aigc-garses-hero__btn.aigc-garses-hero__btn--primary:hover{background-color:#D8BE86!important}'+
+'html body button.btn.btn-outlined{color:#E2C98F!important;border-color:#E2C98F!important}'+
+'.jh-mi,.jh-mi svg,.jh-mi path,.jh-mi rect{color:#B08A45!important}'+
+'.jh-aud .jh-cn{display:none!important}'+
+'.jx-faq-a{color:#135029;text-decoration:underline;word-break:break-all}';
+document.head.appendChild(st);}
+var heroOK=null;(function(){var t=new Image();t.onload=function(){heroOK=true;run()};t.onerror=function(){heroOK=false};t.src=IMG})();
+function hero(){if(!heroOK)return;var i=document.querySelector('.aigc-garses-hero img');if(i&&i.getAttribute('src')!==IMG){if(i.parentElement&&i.parentElement.tagName==='PICTURE'){[].slice.call(i.parentElement.querySelectorAll('source')).forEach(function(x){x.remove()})}i.removeAttribute('srcset');i.removeAttribute('sizes');i.setAttribute('src',IMG);i.setAttribute('alt','أشجار كاسيا مزهرة في مشتل حدائق جارسس بالرياض');}}
+function nav(){var lis=[].slice.call(document.querySelectorAll('ul.lg\\:flex > li')).filter(function(l){return /^المزيد/.test(l.innerText.trim())});
+ if(lis.length<2)return;var keep=lis[0],drop=lis[1];var blog=drop.querySelector('a[href="/blogs"]');var list=keep.querySelector('a').parentElement;
+ if(blog&&!keep.querySelector('a[href="/blogs"]')){var a=keep.querySelector('a[href*="/categories/"]');if(a){var c=a.cloneNode(true);c.setAttribute('href','/blogs');c.textContent='المدونة';a.parentNode.insertBefore(c,a);}}
+ drop.remove();}
+function faq(){if(!/\/faqs/.test(location.pathname))return;[].slice.call(document.querySelectorAll('el-disclosure div, .prose')).forEach(function(d){if(d.dataset.jxl||d.children.length)return;var t=d.textContent;if(!/https?:\/\//.test(t))return;d.dataset.jxl=1;var h=t.replace(/[&<>]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[m]}).replace(/https?:\/\/[^\s<]+[^\s<.,،)]/g,function(u){var lab=/jarss\.sa/.test(u)?'اقرأ المقال':'المصدر';return '<a class="jx-faq-a" href="'+u+'" target="_blank" rel="noopener">'+lab+'</a>'});d.innerHTML=h;});}
+function run(){try{hero();nav();faq();}catch(e){}}
+run();if(document.readyState!=='complete')window.addEventListener('load',run);
+var n=0,iv=setInterval(function(){run();if(++n>20)clearInterval(iv)},500);
+})();
+
+/* v59b: copy refresh */
+(function(){
+var M=[
+['جمال الطبيعة يبدأ من هنا','من مشتلنا إلى حديقتك'],
+['اكتشف عالم النباتات والأشجار ومستلزمات الزراعة، واستمتع بحلول متكاملة لتنسيق الحدائق وزراعتها بعناية تليق بمساحتك.','نباتات وأشجار مختارة، ومستلزمات زراعة، وتنسيق للحدائق وتنفيذها وصيانتها في الرياض، للمنازل والشركات والمشاريع.'],
+['نباتات مختارة وأحواض وأدوات، تصلك جاهزة لتمنح بيتك الحياة.','نباتات داخلية وخارجية وأحواض ومستلزمات، توصيل داخل الرياض.'],
+['لاندسكيب متكامل من الفكرة إلى آخر نبتة، بإشراف فريقنا.','زراعة وري وإنارة وصيانة للقصور والمشاريع الخاصة، بإشراف فريقنا.'],
+['حدائق منازل وقصور ومقاهٍ نُفّذت قبل انطلاق المتجر، بعناية حتى آخر لمسة.','حدائق منازل وقصور ومقاهٍ نفّذها المؤسس قبل انطلاق المتجر.'],
+['التصوّر','التخطيط'],
+['نضع تصوراً للمساحة ونختار نباتات تناسب المكان والمناخ.','نختار النباتات المناسبة للمكان والمناخ ونحدد طريقة الري.']
+];
+function fix(){if(location.pathname!=='/'&&!/^\/(ar|ar-sa)\/?$/.test(location.pathname))return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var t=n.nodeValue.trim();if(!t)continue;for(var i=0;i<M.length;i++){if(t===M[i][0]){n.nodeValue=n.nodeValue.replace(M[i][0],M[i][1]);break;}}}}
+function h2(){[].slice.call(document.querySelectorAll('h2.jh-h2')).forEach(function(h){if(h.textContent.trim()==='من الفكرة إلى الحديقة')h.innerHTML='من المعاينة <em>إلى العناية</em>';});}
+var _f=fix;fix=function(){_f();h2();};
+fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
+})();
+
+/* v60: شريط عرض التوصيل الفاخر في الرئيسية (كود JARSS، سلة 199 ريال فأكثر) */
+(function () {
+  var path = location.pathname;
+  if (!window.__JD60T && !/^\/([a-z]{2}(-[a-z]{2})?\/?)?$/i.test(path)) return;
+  var EN = document.documentElement.lang === "en" || /^\/en(-[a-z]{2})?\//.test(path);
+  if (!document.getElementById("jx-v60")) {
+    var st = document.createElement("style"); st.id = "jx-v60";
+    st.textContent =
+      ".jd60{position:relative;isolation:isolate;margin:22px clamp(12px,4.2vw,64px) 6px;border-radius:26px;overflow:hidden;color:#F5EFE2;" +
+      "background:radial-gradient(120% 160% at 100% 0%,#1d5a35 0%,#0f3a22 45%,#0a2416 100%);box-shadow:0 26px 60px -34px rgba(8,36,22,.75)}" +
+      ".jd60:before{content:'';position:absolute;inset:9px;border:1px solid rgba(214,182,118,.45);border-radius:19px;pointer-events:none;z-index:1}" +
+      ".jd60:after{content:'';position:absolute;inset:0;z-index:0;opacity:.5;background:radial-gradient(60% 90% at 0% 100%,rgba(196,160,92,.22),transparent 60%)}" +
+      ".jd60-in{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(18px,4vw,56px);padding:clamp(24px,3.4vw,40px) clamp(24px,4.5vw,60px)}" +
+      ".jd60-ic{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(214,182,118,.6);box-shadow:inset 0 0 22px rgba(214,182,118,.16)}" +
+      ".jd60-ic svg{width:28px;height:28px;fill:none;stroke:#E6CF9B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}" +
+      ".jd60-tx{flex:1;min-width:0}" +
+      ".jd60-eb{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:#D9BE82;margin:0 0 8px}" +
+      ".jd60-eb:before{content:'';width:26px;height:1px;background:linear-gradient(90deg,transparent,#D9BE82)}" +
+      ".jd60 h2{margin:0;font-size:clamp(21px,2.3vw,30px);line-height:1.35;font-weight:700;color:#FBF6EA;letter-spacing:0}" +
+      ".jd60 h2 em{font-style:normal;color:#E6CF9B}" +
+      ".jd60 p{margin:8px 0 0;font-size:clamp(13.5px,1.1vw,15.5px);line-height:1.8;color:rgba(245,239,226,.78)}" +
+      ".jd60-cd{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px}" +
+      ".jd60-code{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 22px;border-radius:16px;border:1px dashed rgba(230,207,155,.75);background:rgba(255,255,255,.05)}" +
+      "[dir=rtl] .jd60-code,.jd60[dir=rtl] .jd60-code{padding:12px 22px 12px 14px}" +
+      ".jd60-code b{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:.22em;color:#F5E7C4;direction:ltr}" +
+      ".jd60-cp{font:inherit;font-size:13px;font-weight:700;color:#0d2a18;background:linear-gradient(135deg,#EFDDAF,#B98F4A);border:0;border-radius:11px;padding:10px 16px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(214,182,118,.9);transition:transform .2s}" +
+      ".jd60-cp:hover{transform:translateY(-1px)}.jd60-cp:focus-visible{outline:2px solid #F5E7C4;outline-offset:3px}" +
+      ".jd60-nt{font-size:11.5px;color:rgba(245,239,226,.6)}" +
+      "@media(max-width:760px){.jd60{margin:16px 12px 4px;border-radius:22px}.jd60:before{inset:7px;border-radius:16px}" +
+      ".jd60-in{flex-direction:column;align-items:stretch;text-align:start;gap:16px;padding:24px 22px}" +
+      ".jd60-ic{width:50px;height:50px}.jd60-ic svg{width:22px;height:22px}" +
+      ".jd60-cd{align-items:stretch}.jd60-code{justify-content:space-between}}" +
+      "#jbg-rv .jd60-rs{margin:8px 0 0;font-size:14.5px;color:#E6CF9B;letter-spacing:.01em}" +
+      "@media(prefers-reduced-motion:reduce){.jd60-cp{transition:none}}";
+    (document.head || document.documentElement).appendChild(st);
+    if (!document.querySelector('link[href*="Cormorant+Garamond"]')) {
+      var fl = document.createElement("link"); fl.rel = "stylesheet";
+      fl.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap";
+      document.head.appendChild(fl);
+    }
+  }
+  var T = EN ? {
+    eb: "Delivery offer", h: "Delivery is <em>on us</em> for orders of SAR 199 or more",
+    p: "Enter the code at checkout and the full delivery fee (SAR 40) is taken off your order.",
+    cp: "Copy code", ok: "Copied", nt: "Delivery within Riyadh only", lbl: "Delivery offer"
+  } : {
+    eb: "عرض التوصيل", h: "التوصيل <em>علينا</em> لطلبك من 199 ريال",
+    p: "اكتب الكود عند إتمام الطلب، وتنخصم رسوم التوصيل كاملة (40 ريال) من طلبك.",
+    cp: "انسخ الكود", ok: "تم النسخ", nt: "التوصيل داخل الرياض فقط", lbl: "عرض التوصيل"
+  };
+  function html() {
+    return '<div class="jd60-in"><span class="jd60-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span>' +
+      '<div class="jd60-tx"><p class="jd60-eb">' + T.eb + '</p><h2>' + T.h + '</h2><p>' + T.p + '</p></div>' +
+      '<div class="jd60-cd"><div class="jd60-code"><b>JARSS</b><button type="button" class="jd60-cp">' + T.cp + '</button></div><span class="jd60-nt">' + T.nt + '</span></div></div>';
+  }
+  function mount() {
+    if (document.getElementById("jd60")) return true;
+    var top = document.getElementById("jh-top");
+    if (!top || !top.parentNode) return false;
+    var s = document.createElement("section");
+    s.id = "jd60"; s.className = "jd60"; s.setAttribute("dir", EN ? "ltr" : "rtl"); s.setAttribute("aria-label", T.lbl);
+    s.innerHTML = html();
+    top.parentNode.insertBefore(s, top);
+    var b = s.querySelector(".jd60-cp");
+    b.addEventListener("click", function () {
+      var ok = function () { b.textContent = T.ok; setTimeout(function () { b.textContent = T.cp; }, 1800); };
+      try { navigator.clipboard.writeText("JARSS").then(ok, ok); } catch (e) {
+        var t = document.createElement("textarea"); t.value = "JARSS"; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); } catch (x) {} t.remove(); ok();
+      }
+    });
+    return true;
+  }
+
+  /* آراء العملاء: قوقل + المتجر */
+  function reviewsTweak() {
+    var rv = document.getElementById("jbg-rv"); if (!rv) return false;
+    if (rv.getAttribute("data-v60")) return true;
+    rv.setAttribute("data-v60", "1");
+    var ey = rv.querySelector(".jbg-ey"); if (ey) ey.textContent = EN ? "Google & store reviews" : "تقييمات قوقل والمتجر";
+    var h = rv.querySelector("h2.t");
+    if (h) {
+      var p = document.createElement("p"); p.className = "jd60-rs";
+      p.textContent = EN ? "★ 5.0 · 3 reviews on Google and 4 in our store, all five stars" : "★ 5.0 · ثلاث تقييمات في قوقل وأربع في المتجر، كلها خمس نجوم";
+      h.insertAdjacentElement("afterend", p);
+    }
+    return true;
+  }
+  var k = 0;
+  (function tryRv() { if (reviewsTweak() || ++k > 40) return; setTimeout(tryRv, 300); })();
+  var n = 0;
+  (function tryMount() { if (mount() || ++n > 40) return; setTimeout(tryMount, 250); })();
+})();
