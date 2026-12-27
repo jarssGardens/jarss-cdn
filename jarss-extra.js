@@ -269,11 +269,11 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   }
   function fixAlt() {
     try {
-      var im = document.querySelectorAll("img:not([alt])");
+      var im = document.querySelectorAll("main img:not([alt]),main img[alt='']:not([aria-hidden]),.product img[alt=''],img:not([alt])");
       for (var i = 0; i < im.length; i++) {
-        var x = im[i], box = x.closest("a,article,figure,li,section"), h = box && box.querySelector("h1,h2,h3,h4,figcaption,[class*=title],[class*=name]");
-        var t = h && (h.textContent || "").replace(/\s+/g, " ").trim();
-        x.setAttribute("alt", t && t.length < 90 ? t + (en ? " - JARSS Gardens" : " - حدائق جارسس") : ALT);
+        var x = im[i]; if (x.closest("[aria-hidden=true]") || x.width && x.width < 24) continue; var box = x.closest("a,article,figure,li,section"), h = box && box.querySelector("h1,h2,h3,h4,figcaption,[class*=title],[class*=name]");
+        var pt = /\/products\//.test(location.pathname) && document.querySelector("h1"); var t = (pt && !box) ? pt.textContent : h && (h.textContent || "").replace(/\s+/g, " ").trim();
+        x.setAttribute("alt", t && (t = t.replace(/\s+/g, " ").trim()) && t.length < 90 ? t + (en ? " - JARSS Gardens" : " - حدائق جارسس") : ALT);
       }
     } catch (e) {}
   }
