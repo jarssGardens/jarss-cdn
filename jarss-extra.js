@@ -180,3 +180,20 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     if (++n < 30) setTimeout(go, 400);
   })();
 })();
+
+/* v68: official address = 7629 Musa Al Razi St, Al Aqiq (matches Zid & Merchant Center) */
+(function () {
+  var R = [["طريق الأمير محمد بن سلمان", "شارع موسى الرازي"], ["Prince Mohammed bin Salman Rd", "Musa Al Razi St"]];
+  function fix(root) {
+    var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.nodeValue;
+      if (t.indexOf("العقيق") < 0 && t.indexOf("Al Aqiq") < 0) continue;
+      for (var i = 0; i < R.length; i++) if (t.indexOf(R[i][0]) > -1) t = t.split(R[i][0]).join(R[i][1]);
+      if (t !== n.nodeValue) n.nodeValue = t;
+    }
+  }
+  function run() { try { fix(); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  try { var tm; new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(run, 150); }).observe(document.documentElement, { childList: true, subtree: true, characterData: false }); } catch (e) {}
+})();
