@@ -3427,11 +3427,20 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       ".jd60-cp{font:inherit;font-size:13px;font-weight:700;color:#0d2a18;background:linear-gradient(135deg,#EFDDAF,#B98F4A);border:0;border-radius:11px;padding:10px 16px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(214,182,118,.9);transition:transform .2s}" +
       ".jd60-cp:hover{transform:translateY(-1px)}.jd60-cp:focus-visible{outline:2px solid #F5E7C4;outline-offset:3px}" +
       ".jd60-nt{font-size:11.5px;color:rgba(245,239,226,.6)}" +
-      "@media(max-width:760px){.jd60{margin:16px 12px 4px;border-radius:22px}.jd60:before{inset:7px;border-radius:16px}" +
-      ".jd60-in{flex-direction:column;align-items:stretch;text-align:start;gap:16px;padding:24px 22px}" +
-      ".jd60-ic{width:50px;height:50px}.jd60-ic svg{width:22px;height:22px}" +
-      ".jd60-cd{align-items:stretch}.jd60-code{justify-content:space-between}}" +
-      "#jbg-rv .jd60-rs{margin:8px 0 0;font-size:14.5px;color:#E6CF9B;letter-spacing:.01em}" +
+      "@media(max-width:760px){.jd60{margin:12px 12px 2px;border-radius:16px}.jd60:before{inset:4px;border-radius:12px}.jd60:after{display:none}" +
+      ".jd60-in{display:none}.jd60-tk{display:flex!important}}" +
+      ".jd60-tk{display:none;position:relative;z-index:2;align-items:center;height:52px}" +
+      ".jd60-mq{flex:1;min-width:0;overflow:hidden;height:100%;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}" +
+      ".jd60-tr{display:flex;flex:none;white-space:nowrap;animation:jd60mq 22s linear infinite}" +
+      ".jd60[dir=ltr] .jd60-tr{animation-name:jd60mqL}" +
+      ".jd60-it{display:inline-flex;align-items:center;gap:10px;padding-inline:14px;font-size:13.5px;color:#F5EFE2}" +
+      ".jd60-it b{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;letter-spacing:.16em;color:#F0DDAE;direction:ltr}" +
+      ".jd60-it i{width:5px;height:5px;transform:rotate(45deg);background:#C9A15A;flex:none}" +
+      ".jd60-it em{font-style:normal;color:#E6CF9B;font-weight:700}" +
+      ".jd60-tk .jd60-cp{flex:none;margin-inline:8px 8px;padding:8px 12px;font-size:12px;border-radius:10px}" +
+      "@keyframes jd60mq{from{transform:translateX(0)}to{transform:translateX(50%)}}@keyframes jd60mqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}" +
+      ".jd60-tk:hover .jd60-tr,.jd60-tk:focus-within .jd60-tr{animation-play-state:paused}" +
+      "@media(prefers-reduced-motion:reduce){.jd60-tr{animation:none}.jd60-mq{overflow-x:auto}}" +
       "@media(prefers-reduced-motion:reduce){.jd60-cp{transition:none}}";
     (document.head || document.documentElement).appendChild(st);
     if (!document.querySelector('link[href*="Cormorant+Garamond"]')) {
@@ -3443,16 +3452,22 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   var T = EN ? {
     eb: "Delivery offer", h: "Delivery is <em>on us</em> for orders of SAR 199 or more",
     p: "Enter the code at checkout and the full delivery fee (SAR 40) is taken off your order.",
-    cp: "Copy code", ok: "Copied", nt: "Delivery within Riyadh only", lbl: "Delivery offer"
+    cp: "Copy code", ok: "Copied", tk: ["Free delivery from <em>SAR 199</em>", "Code <b>JARSS</b>", "Within Riyadh"], tc: "Copy", nt: "Delivery within Riyadh only", lbl: "Delivery offer"
   } : {
     eb: "عرض التوصيل", h: "التوصيل <em>علينا</em> لطلبك من 199 ريال",
     p: "اكتب الكود عند إتمام الطلب، وتنخصم رسوم التوصيل كاملة (40 ريال) من طلبك.",
-    cp: "انسخ الكود", ok: "تم النسخ", nt: "التوصيل داخل الرياض فقط", lbl: "عرض التوصيل"
+    cp: "انسخ الكود", ok: "تم النسخ", tk: ["التوصيل علينا من <em>199 ريال</em>", "الكود <b>JARSS</b>", "داخل الرياض"], tc: "انسخ", nt: "التوصيل داخل الرياض فقط", lbl: "عرض التوصيل"
   };
+  function tick() {
+    var one = T.tk.map(function (t) { return '<span class="jd60-it">' + t + '<i aria-hidden="true"></i></span>'; }).join("");
+    var group = one + one + one;
+    return '<div class="jd60-tk"><div class="jd60-mq"><div class="jd60-tr"><span>' + group + '</span><span aria-hidden="true">' + group + '</span></div></div>' +
+      '<button type="button" class="jd60-cp jd60-cp2">' + T.tc + '</button></div>';
+  }
   function html() {
     return '<div class="jd60-in"><span class="jd60-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span>' +
       '<div class="jd60-tx"><p class="jd60-eb">' + T.eb + '</p><h2>' + T.h + '</h2><p>' + T.p + '</p></div>' +
-      '<div class="jd60-cd"><div class="jd60-code"><b>JARSS</b><button type="button" class="jd60-cp">' + T.cp + '</button></div><span class="jd60-nt">' + T.nt + '</span></div></div>';
+      '<div class="jd60-cd"><div class="jd60-code"><b>JARSS</b><button type="button" class="jd60-cp">' + T.cp + '</button></div><span class="jd60-nt">' + T.nt + '</span></div></div>' + tick();
   }
   function mount() {
     if (document.getElementById("jd60")) return true;
@@ -3462,14 +3477,14 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     s.id = "jd60"; s.className = "jd60"; s.setAttribute("dir", EN ? "ltr" : "rtl"); s.setAttribute("aria-label", T.lbl);
     s.innerHTML = html();
     top.parentNode.insertBefore(s, top);
-    var b = s.querySelector(".jd60-cp");
+    [].forEach.call(s.querySelectorAll(".jd60-cp"), function (b) { var lab = b.textContent;
     b.addEventListener("click", function () {
-      var ok = function () { b.textContent = T.ok; setTimeout(function () { b.textContent = T.cp; }, 1800); };
+      var ok = function () { b.textContent = T.ok; setTimeout(function () { b.textContent = lab; }, 1800); };
       try { navigator.clipboard.writeText("JARSS").then(ok, ok); } catch (e) {
         var t = document.createElement("textarea"); t.value = "JARSS"; document.body.appendChild(t); t.select();
         try { document.execCommand("copy"); } catch (x) {} t.remove(); ok();
       }
-    });
+    }); });
     return true;
   }
 
