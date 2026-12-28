@@ -282,3 +282,24 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   function start() { run(); try { mo.observe(document.body, { childList: true, subtree: true }); setTimeout(function () { mo.disconnect(); run(); }, 8000); } catch (e) {} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* v73: richer product image alt on product pages (Abdullah 28/12) */
+(function () {
+  if (!/\/products\//.test(location.pathname) || window.__jarssV73) return; window.__jarssV73 = 1;
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  function run() {
+    try {
+      var h = document.querySelector("h1"); if (!h) return;
+      var n = h.textContent.replace(/\s+/g, " ").trim(); if (!n || n.length > 80) return;
+      var suf = en ? " in Riyadh - JARSS Gardens" : " في الرياض - حدائق جارسس";
+      var im = document.querySelectorAll("img[alt]");
+      for (var i = 0; i < im.length; i++) {
+        var a = im[i].getAttribute("alt") || "";
+        if (im[i].closest("[aria-hidden=true]") || a.indexOf(suf) > -1) continue;
+        var m = a.match(/^(.*?)(\s*-\s*(صورة|Image)\s*(\d+))?$/);
+        if (m && m[1].trim() === n) im[i].setAttribute("alt", n + suf + (m[4] ? (en ? " - image " : " - صورة ") + m[4] : ""));
+      }
+    } catch (e) {}
+  }
+  var c = 0, t = setInterval(function () { run(); if (++c > 8) clearInterval(t); }, 700);
+})();
