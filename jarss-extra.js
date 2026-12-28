@@ -381,7 +381,6 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       var vp = document.querySelector('meta[name="viewport"]');
       if (vp && vp.content.indexOf("viewport-fit") < 0) vp.setAttribute("content", vp.content + ", viewport-fit=cover");
     }
-    if (ok && !document.getElementById("jfh-tc")) { var m = document.createElement("meta"); m.name = "theme-color"; m.id = "jfh-tc"; m.content = "#1d3a24"; document.head.appendChild(m); }
     if (ok) {
       var bar = document.querySelector("body>div.sticky.top-0.z-50");
       var pad = bar ? Math.round(bar.getBoundingClientRect().height) : 140;
