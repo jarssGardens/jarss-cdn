@@ -357,6 +357,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     /* full hero */
     "html.jfh body>div.sticky.top-0.z-50{position:fixed!important;top:0;left:0;right:0;background:transparent!important;transition:background .3s}" +
     "html.jfh body>div.sticky.top-0.z-50 header{background:transparent!important;border:0!important}" +
+    "html.jfh body>div.sticky.top-0.z-50:has(header dialog[open]){background:#F3F5EE!important}html.jfh header dialog[open]{top:var(--jfh-h,88px)!important}" +
     "html.jfh main#main{padding-top:0!important;margin-top:0!important}" +
     "html.jfh main#main>.aigc-section:first-child,html.jfh main#main>.aigc-section:first-child>section.aigc-garses-hero{margin:0!important;padding-top:0}" +
     "html.jfh section.aigc-garses-hero{margin:0!important;border-radius:0!important;width:100%!important;max-width:none!important;height:100vh!important;height:100svh!important;min-height:560px!important;box-shadow:none!important}" +
@@ -386,6 +387,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     if (ok) {
       var bar = document.querySelector("body>div.sticky.top-0.z-50");
       var pad = bar ? Math.round(bar.getBoundingClientRect().height) : 140;
+      document.documentElement.style.setProperty("--jfh-h", pad + "px");
       var inner = h.querySelector(".aigc-garses-hero__inner");
       if (inner) inner.style.paddingTop = (pad + 12) + "px";
     }
