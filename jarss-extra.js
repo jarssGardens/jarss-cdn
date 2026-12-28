@@ -380,8 +380,6 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     if (ok) {
       var vp = document.querySelector('meta[name="viewport"]');
       if (vp && vp.content.indexOf("viewport-fit") < 0) vp.setAttribute("content", vp.content + ", viewport-fit=cover");
-      document.documentElement.style.setProperty("background-color", "#1d3a24", "important");
-      if (document.body) document.body.style.setProperty("background-color", "#F7F9F4", "important");
     }
     if (ok && !document.getElementById("jfh-tc")) { var m = document.createElement("meta"); m.name = "theme-color"; m.id = "jfh-tc"; m.content = "#1d3a24"; document.head.appendChild(m); }
     if (ok) {
