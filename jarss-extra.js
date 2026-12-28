@@ -393,8 +393,10 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   window.addEventListener("resize", apply);
 })();
 
-/* v76: luxury promo bar (static, deep green + gold code chip) + dark luxury footer */
+/* v76: luxury promo bar (static, deep green + gold code chip) + dark luxury footer
+   BAR_ON=false since v77 (owner preferred the original light bar under the hero). Set true to restore. */
 (function () {
+  var BAR_ON = false;
   var AR = (document.documentElement.lang || "ar").indexOf("en") !== 0;
   var G = "#0B1711", GR = "#0D3820", AU = "#E2C98F", AU2 = "#B08A45", CR = "#F3EAD3";
   var css =
@@ -429,6 +431,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     "footer#footer .border-t{border-color:rgba(226,201,143,.18)!important;margin-top:44px!important}" +
     "footer#footer .border-t img{background:#fff!important;border-radius:6px!important}" +
     "@media(max-width:767px){footer#footer>.theme-container{padding:48px 22px calc(96px + env(safe-area-inset-bottom))!important}}";
+  if (!BAR_ON) css = css.replace(/\.jd67-bar[^}]*}|\.jpb[^}]*}|html\.jfh \.jd67-bar[^}]*}|@media\(max-width:767px\)\{\.jpb[^}]*}[^}]*}[^}]*}[^}]*}/g, "");
   var st = document.createElement("style"); st.id = "jv76"; st.textContent = css; document.head.appendChild(st);
   function bar() {
     var b = document.querySelector(".jd67-bar"); if (!b || b.querySelector(".jpb")) return;
@@ -438,5 +441,48 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       : '<i class="d"></i><span>Free shipping on orders from 199 SAR</span><b>JARSS</b><small>Tap to copy</small>';
     b.appendChild(d);
   }
-  bar(); var n = 0, t = setInterval(function () { bar(); if (++n > 25) clearInterval(t); }, 300);
+  if (BAR_ON) { bar(); var n = 0, t = setInterval(function () { bar(); if (++n > 25) clearInterval(t); }, 300); }
+})();
+
+/* v77: original-style light promo strip placed under the home hero (Zid announcement bar turned off) */
+(function () {
+  var EN = (document.documentElement.lang || "").indexOf("en") === 0;
+  var TXT = EN ? "Order 199 SAR or more and use code (JARSS)" : "اطلب بـ 199 ريال أو أكثر واستخدم كود (JARSS)";
+  var css =
+    "#jpb2{position:relative;margin:18px clamp(12px,2vw,24px) 0;border-radius:16px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;" +
+    "background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.92) 40%,rgba(255,255,255,.92) 60%,rgba(255,255,255,.55));border:1px solid rgba(19,80,41,.10);box-shadow:0 12px 30px -22px rgba(13,56,32,.45);display:flex;align-items:center;height:56px}" +
+    "#jpb2 .tg{flex:none;width:46px;height:100%;display:flex;align-items:center;justify-content:center;background:#D7F10B;color:#135029}" +
+    "#jpb2 .tg svg{width:20px;height:20px}" +
+    "#jpb2 .vw{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}" +
+    "#jpb2 .tr{display:inline-flex;white-space:nowrap;animation:jpb2 26s linear infinite}" +
+    "#jpb2 .tr span{padding:0 44px;font-size:14px;font-weight:700;color:#135029}" +
+    "[dir=rtl] #jpb2 .tr{animation-name:jpb2r}" +
+    "@keyframes jpb2{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes jpb2r{from{transform:translateX(0)}to{transform:translateX(50%)}}" +
+    "#jpb2:hover .tr{animation-play-state:paused}" +
+    "@media(prefers-reduced-motion:reduce){#jpb2 .tr{animation:none}}" +
+    "@media(max-width:767px){#jpb2{height:48px;margin:12px 12px 0;border-radius:14px}#jpb2 .tg{width:40px}#jpb2 .tr span{font-size:13px;padding:0 30px}}";
+  var st = document.createElement("style"); st.id = "jv77"; st.textContent = css; document.head.appendChild(st);
+  function toast(m) {
+    var t = document.querySelector(".jd67-t");
+    if (!t) { t = document.createElement("div"); t.className = "jd67-t"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = m; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, 1800);
+  }
+  function copy() {
+    var ok = function () { toast(EN ? "Code JARSS copied" : "تم نسخ الكود JARSS"); };
+    try { navigator.clipboard.writeText("JARSS").then(ok, fb); } catch (e) { fb(); }
+    function fb() { var a = document.createElement("textarea"); a.value = "JARSS"; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (x) {} a.remove(); ok(); }
+  }
+  function add() {
+    if (document.getElementById("jpb2")) return true;
+    var h = document.querySelector("main#main section.aigc-garses-hero"); if (!h) return false;
+    var host = h.closest(".aigc-section") || h;
+    var b = document.createElement("div"); b.id = "jpb2"; b.setAttribute("role", "button"); b.setAttribute("tabindex", "0");
+    b.setAttribute("title", EN ? "Tap to copy the code" : "اضغط لنسخ الكود");
+    var one = "<span>" + TXT + "</span>", row = one + one + one + one;
+    b.innerHTML = '<div class="tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div><div class="vw"><div class="tr">' + row + row + "</div></div>";
+    b.addEventListener("click", copy); b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copy(); } });
+    host.parentNode.insertBefore(b, host.nextSibling);
+    return true;
+  }
+  if (!add()) { var n = 0, t = setInterval(function () { if (add() || ++n > 30) clearInterval(t); }, 300); }
 })();
