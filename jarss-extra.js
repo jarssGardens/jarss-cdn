@@ -346,3 +346,45 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   }
   wrap(); var c = 0, t = setInterval(function () { wrap(); if (++c > 40) clearInterval(t); }, 500);
 })();
+
+/* v75: full-bleed bright hero under glass bar+header (home), footer grid */
+(function () {
+  var css =
+    /* footer: 3 tidy columns, drop empty cell */
+    "footer#footer .theme-container>.grid>div:empty{display:none!important}" +
+    "@media(min-width:1024px){footer#footer .theme-container>.grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)!important;gap:56px!important;align-items:start}}" +
+    "@media(min-width:768px) and (max-width:1023px){footer#footer .theme-container>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:36px!important}}" +
+    /* full hero */
+    "html.jfh body>div.sticky.top-0.z-50{position:fixed!important;top:0;left:0;right:0;background:transparent!important;transition:background .3s}" +
+    "html.jfh body>div.sticky.top-0.z-50 header{background:transparent!important;border:0!important}" +
+    "html.jfh main#main{padding-top:0!important;margin-top:0!important}" +
+    "html.jfh main#main>.aigc-section:first-child,html.jfh main#main>.aigc-section:first-child>section.aigc-garses-hero{margin:0!important;padding-top:0}" +
+    "html.jfh section.aigc-garses-hero{margin:0!important;border-radius:0!important;width:100%!important;max-width:none!important;height:100vh!important;height:100svh!important;min-height:560px!important;box-shadow:none!important}" +
+    "html.jfh section.aigc-garses-hero__media,html.jfh .aigc-garses-hero__media{inset:0!important;padding:0!important}html.jfh .aigc-garses-hero__media picture,html.jfh .aigc-garses-hero__media img{display:block;width:100%!important;height:100%!important}html.jfh section.aigc-garses-hero img{object-fit:cover!important;object-position:center 42%!important;filter:saturate(1.06) brightness(1.04)}" +
+    "html.jfh section.aigc-garses-hero{display:flex!important;align-items:center}html.jfh .aigc-garses-hero__inner{width:100%}" +
+    "html.jfh .aigc-garses-hero__overlay{background:linear-gradient(180deg,rgba(9,38,21,.28) 0%,rgba(9,38,21,0) 24%),linear-gradient(270deg,rgba(9,38,21,.62) 0%,rgba(9,38,21,.34) 34%,rgba(9,38,21,0) 66%)!important}" +
+    "[dir=ltr] html.jfh .aigc-garses-hero__overlay,html.jfh[dir=ltr] .aigc-garses-hero__overlay{background:linear-gradient(180deg,rgba(9,38,21,.28) 0%,rgba(9,38,21,0) 24%),linear-gradient(90deg,rgba(9,38,21,.62) 0%,rgba(9,38,21,.34) 34%,rgba(9,38,21,0) 66%)!important}" +
+    "html.jfh section.aigc-garses-hero h1,html.jfh section.aigc-garses-hero h2{text-shadow:0 2px 24px rgba(0,0,0,.28)}" +
+    "html.jfh section.aigc-garses-hero p{text-shadow:0 1px 14px rgba(0,0,0,.3)}" +
+    "html.jfh.jfh-s body>div.sticky.top-0.z-50{background:linear-gradient(180deg,rgba(247,250,244,.72),rgba(247,250,244,0))!important}" +
+    "@media(max-width:767px){html.jfh section.aigc-garses-hero{min-height:600px!important}html.jfh section.aigc-garses-hero img{object-position:center 35%!important}" +
+    "html.jfh .aigc-garses-hero__overlay,html.jfh[dir=ltr] .aigc-garses-hero__overlay{background:linear-gradient(180deg,rgba(9,38,21,.3) 0%,rgba(9,38,21,0) 22%),linear-gradient(0deg,rgba(9,38,21,.72) 0%,rgba(9,38,21,.38) 34%,rgba(9,38,21,0) 58%)!important}}";
+  var st = document.createElement("style"); st.id = "jfh-css"; st.textContent = css; document.head.appendChild(st);
+  function home() { var p = location.pathname.replace(/\/+$/, ""); return p === "" || /^\/(ar|en)(-sa)?$/.test(p); }
+  function apply() {
+    var h = document.querySelector("main#main section.aigc-garses-hero");
+    var first = h && h.closest(".aigc-section");
+    var ok = home() && h && first && first === document.querySelector("main#main>.aigc-section");
+    document.documentElement.classList.toggle("jfh", !!ok);
+    if (ok) {
+      var bar = document.querySelector("body>div.sticky.top-0.z-50");
+      var pad = bar ? Math.round(bar.getBoundingClientRect().height) : 140;
+      var inner = h.querySelector(".aigc-garses-hero__inner");
+      if (inner) inner.style.paddingTop = (pad + 12) + "px";
+    }
+  }
+  function onScroll() { document.documentElement.classList.toggle("jfh-s", window.scrollY > 40); }
+  apply(); window.addEventListener("scroll", onScroll, { passive: true });
+  var n = 0, t = setInterval(function () { apply(); if (++n > 20) clearInterval(t); }, 400);
+  window.addEventListener("resize", apply);
+})();
