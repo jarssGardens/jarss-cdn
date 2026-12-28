@@ -383,8 +383,12 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       if (inner) inner.style.paddingTop = (pad + 12) + "px";
     }
   }
+  function foot() {
+    var g = document.querySelector("footer#footer .theme-container>.grid"); if (!g) return;
+    [].slice.call(g.children).forEach(function (c) { if (!c.textContent.trim() && !c.querySelector("img,svg,a")) c.style.display = "none"; });
+  }
   function onScroll() { document.documentElement.classList.toggle("jfh-s", window.scrollY > 40); }
   apply(); window.addEventListener("scroll", onScroll, { passive: true });
-  var n = 0, t = setInterval(function () { apply(); if (++n > 20) clearInterval(t); }, 400);
+  var n = 0, t = setInterval(function () { apply(); foot(); if (++n > 20) clearInterval(t); }, 400);
   window.addEventListener("resize", apply);
 })();
