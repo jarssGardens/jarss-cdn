@@ -226,7 +226,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       ttq.page();
     }(window, document, 'ttq');
     if (/\/products\//.test(location.pathname)) {
-      setTimeout(function () { try { var m = function (k) { var e = document.querySelector('meta[property="' + k + '"]'); return e && e.content; }; var id = m('product:retailer_item_id'), pr = parseFloat(m('product:price:amount')) || undefined, h1 = document.querySelector('h1'); window.ttq.track('ViewContent', { contents: id ? [{ content_id: id, content_type: 'product', content_name: h1 ? h1.textContent.trim() : undefined, price: pr, quantity: 1 }] : undefined, content_type: 'product', value: pr, currency: 'SAR' }); } catch (e) {} }, 1500);
+      setTimeout(function () { try { var m = function (k) { var e = document.querySelector('meta[property="' + k + '"]'); return e && e.content; }; var id = m('product:retailer_item_id'), pr = parseFloat(m('product:price:amount')) || undefined, h1 = document.querySelector('h1'); window.ttq.track('ViewContent', { content_id: id || undefined, content_name: h1 ? h1.textContent.trim() : undefined, contents: id ? [{ content_id: id, content_type: 'product', content_name: h1 ? h1.textContent.trim() : undefined, price: pr, quantity: 1 }] : undefined, content_type: 'product', value: pr, currency: 'SAR' }); } catch (e) {} }, 1500);
     }
   } catch (e) {}
 })();
