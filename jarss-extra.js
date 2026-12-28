@@ -226,7 +226,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       ttq.page();
     }(window, document, 'ttq');
     if (/\/products\//.test(location.pathname)) {
-      setTimeout(function () { try { window.ttq.track('ViewContent', { content_type: 'product', currency: 'SAR' }); } catch (e) {} }, 1500);
+      setTimeout(function () { try { var m = function (k) { var e = document.querySelector('meta[property="' + k + '"]'); return e && e.content; }; var id = m('product:retailer_item_id'), pr = parseFloat(m('product:price:amount')) || undefined, h1 = document.querySelector('h1'); window.ttq.track('ViewContent', { contents: id ? [{ content_id: id, content_type: 'product', content_name: h1 ? h1.textContent.trim() : undefined, price: pr, quantity: 1 }] : undefined, content_type: 'product', value: pr, currency: 'SAR' }); } catch (e) {} }, 1500);
     }
   } catch (e) {}
 })();
@@ -302,4 +302,47 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     } catch (e) {}
   }
   var c = 0, t = setInterval(function () { run(); if (++c > 8) clearInterval(t); }, 700);
+})();
+
+/* v74: TikTok funnel events via Zid storefront hooks (AddToCart, InitiateCheckout, CompletePayment) with content_id = Zid product id (= feed g:id) */
+(function () {
+  if (window.__jarssV74) return; window.__jarssV74 = 1;
+  function num(v) { v = parseFloat(String(v == null ? "" : v).replace(/[^0-9.]/g, "")); return isFinite(v) ? v : undefined; }
+  function items(o, d) {
+    var out = []; d = d || 0; if (!o || d > 4) return out;
+    if (Array.isArray(o)) { o.forEach(function (x) { out = out.concat(items(x, d + 1)); }); return out; }
+    if (typeof o !== "object") return out;
+    var id = o.product_id || o.productId || o.item_id || o.id;
+    if (id && (o.price != null || o.quantity != null || o.item_name || o.name)) {
+      out.push({ content_id: String(id), content_type: "product", content_name: o.name || o.item_name, price: num(o.price || o.sale_price), quantity: num(o.quantity) || 1 });
+      return out;
+    }
+    for (var k in o) if (o[k] && typeof o[k] === "object") out = out.concat(items(o[k], d + 1));
+    return out;
+  }
+  function total(o, its) {
+    var t = o && (o.total || o.value || o.order_total || o.totals && o.totals.total || o.cart_total);
+    if (t && typeof t === "object") t = t.value || t.amount;
+    t = num(t); if (t != null) return t;
+    var s = 0; its.forEach(function (x) { s += (x.price || 0) * (x.quantity || 1); }); return s || undefined;
+  }
+  function send(ev, data) {
+    try {
+      if (!window.ttq) return;
+      var its = items(data), seen = {}, uniq = its.filter(function (x) { if (seen[x.content_id]) return false; seen[x.content_id] = 1; return true; });
+      var p = { contents: uniq.length ? uniq : undefined, content_type: "product", value: total(data, uniq), currency: "SAR" };
+      var oid = data && (data.order_id || data.transaction_id || data.order && data.order.id);
+      if (ev === "CompletePayment") { var k = "jtt_cp_" + (oid || ""); if (oid && sessionStorage.getItem(k)) return; if (oid) sessionStorage.setItem(k, 1); }
+      window.ttq.track(ev, p, oid ? { event_id: ev + "_" + oid } : undefined);
+    } catch (e) {}
+  }
+  var MAP = { addToCartEvent: "AddToCart", startCheckoutEvent: "InitiateCheckout", purchaseEvent: "CompletePayment" };
+  function wrap() {
+    Object.keys(MAP).forEach(function (n) {
+      var f = window[n]; if (typeof f !== "function" || f.__jtt) return;
+      var w = function (a) { try { send(MAP[n], a); } catch (e) {} return f.apply(this, arguments); };
+      w.__jtt = 1; window[n] = w;
+    });
+  }
+  wrap(); var c = 0, t = setInterval(function () { wrap(); if (++c > 40) clearInterval(t); }, 500);
 })();
