@@ -495,3 +495,15 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   }
   if (!add()) { var n = 0, t = setInterval(function () { if (add() || ++n > 30) clearInterval(t); }, 300); }
 })();
+
+/* v79: footer about — Zid now holds the text in both languages; drop the injected duplicate */
+(function(){
+  function run(){
+    var inj=document.querySelectorAll('footer [data-jh-about]'); if(!inj.length) return;
+    var box=inj[0].parentNode, other=false;
+    [].forEach.call(box.querySelectorAll('p'),function(p){ if(!p.hasAttribute('data-jh-about')&&p.textContent.trim().length>20) other=true; });
+    if(other) [].forEach.call(inj,function(n){ n.remove(); });
+  }
+  run(); setTimeout(run,800); setTimeout(run,2500);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run);
+})();
