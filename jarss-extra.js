@@ -392,3 +392,47 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   var n = 0, t = setInterval(function () { apply(); foot(); if (++n > 20) clearInterval(t); }, 400);
   window.addEventListener("resize", apply);
 })();
+
+/* v76: luxury promo bar (static, deep green + gold code chip) + dark luxury footer */
+(function () {
+  var AR = (document.documentElement.lang || "ar").indexOf("en") !== 0;
+  var G = "#0B1711", GR = "#0D3820", AU = "#E2C98F", AU2 = "#B08A45", CR = "#F3EAD3";
+  var css =
+    /* promo bar */
+    ".jd67-bar{background:" + GR + "!important;border:1px solid rgba(226,201,143,.28)!important;box-shadow:0 10px 28px -18px rgba(11,23,17,.7)!important;min-height:40px!important;overflow:hidden}" +
+    ".jd67-bar>*:not(.jpb){display:none!important}.jd67-bar::before,.jd67-bar::after{display:none!important;content:none!important}" +
+    ".jpb{display:flex;align-items:center;justify-content:center;gap:12px;height:40px;padding:0 18px;color:" + CR + ";font-size:13.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap}" +
+    ".jpb .d{width:5px;height:5px;transform:rotate(45deg);background:" + AU + ";opacity:.9;flex:none}" +
+    ".jpb b{font-family:Montserrat,'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:12px;letter-spacing:.22em;color:" + AU + ";border:1px solid rgba(226,201,143,.6);border-radius:999px;padding:4px 10px 4px 12px;line-height:1;direction:ltr}" +
+    ".jpb small{font-size:11.5px;color:rgba(243,234,211,.6);font-weight:400}" +
+    ".jd67-bar:hover .jpb b{background:" + AU + ";color:" + GR + "}" +
+    "html.jfh .jd67-bar{background:rgba(13,56,32,.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}" +
+    "@media(max-width:767px){.jpb{gap:8px;font-size:12.5px;padding:0 10px}.jpb small{display:none}.jpb b{font-size:11px;letter-spacing:.18em;padding:4px 8px 4px 10px}}" +
+    /* footer */
+    "footer#footer{background:" + G + "!important;padding:0!important;margin-top:48px!important;position:relative;color:rgba(243,234,211,.74)}" +
+    "footer#footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(226,201,143,.7),transparent)}" +
+    "footer#footer>.theme-container{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:64px clamp(20px,5vw,72px) 28px!important;max-width:1280px}" +
+    "footer#footer h1,footer#footer h2,footer#footer h3,footer#footer h4,footer#footer h5,footer#footer h6,footer#footer strong,footer#footer .font-bold,footer#footer .font-semibold{color:" + CR + "!important}" +
+    "footer#footer p,footer#footer li,footer#footer span,footer#footer a{color:rgba(243,234,211,.72)!important}" +
+    "footer#footer a:hover{color:" + AU + "!important}" +
+    "footer#footer [class*=bg-primary],footer#footer [class*=bg-accent]{background:" + AU2 + "!important}" +
+    "footer#footer img[src*='.svg'],footer#footer img[alt*='JARSS'],footer#footer img[alt*='جارسس']{filter:brightness(0) invert(.93) sepia(.25)}" +
+    "footer#footer ul li.flex{background:rgba(255,255,255,.035)!important;border:1px solid rgba(226,201,143,.28)!important;border-radius:999px!important}" +
+    "footer#footer ul li.flex svg{color:" + AU + "!important}" +
+    "footer#footer a.text-foreground[class*=rounded]{background:transparent!important;border:1px solid rgba(226,201,143,.45)!important;color:" + AU + "!important;transition:background .25s,color .25s}" +
+    "footer#footer a.text-foreground[class*=rounded] *{color:inherit!important;fill:currentColor}" +
+    "footer#footer a.text-foreground[class*=rounded]:hover{background:" + AU + "!important;color:" + G + "!important}" +
+    "footer#footer .border-t{border-color:rgba(226,201,143,.18)!important;margin-top:44px!important}" +
+    "footer#footer .border-t img{background:#fff!important;border-radius:6px!important}" +
+    "@media(max-width:767px){footer#footer>.theme-container{padding:48px 22px calc(96px + env(safe-area-inset-bottom))!important}}";
+  var st = document.createElement("style"); st.id = "jv76"; st.textContent = css; document.head.appendChild(st);
+  function bar() {
+    var b = document.querySelector(".jd67-bar"); if (!b || b.querySelector(".jpb")) return;
+    var d = document.createElement("div"); d.className = "jpb";
+    d.innerHTML = AR
+      ? '<i class="d"></i><span>شحن مجاني للطلبات من 199 ريال</span><b>JARSS</b><small>اضغط لنسخ الكود</small>'
+      : '<i class="d"></i><span>Free shipping on orders from 199 SAR</span><b>JARSS</b><small>Tap to copy</small>';
+    b.appendChild(d);
+  }
+  bar(); var n = 0, t = setInterval(function () { bar(); if (++n > 25) clearInterval(t); }, 300);
+})();
