@@ -495,3 +495,28 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   }
   if (!add()) { var n = 0, t = setInterval(function () { if (add() || ++n > 30) clearInterval(t); }, 300); }
 })();
+
+/* v78: «خدماتنا» link in header nav + mobile drawer (after «جميع المنتجات»), no Zid custom-items needed */
+(function(){
+  var EN=/^\/en(\/|$)/.test(location.pathname), P=EN?'/en':'';
+  var HREF=P+'/pages/services', LBL=EN?'Our Services':'خدماتنا';
+  var ICO='<svg viewBox="0 0 24 24"><path d="M12 21c0-5 0-9 7-13-1 7-3 11-7 13Z"/><path d="M12 21c0-4-1-7-6-9 0 5 2 8 6 9Z"/><path d="M12 21v-6"/></svg>';
+  var isSvc=function(a){var h=a.getAttribute('href')||'';return /\/pages\/(services|126650)\/?$/.test(h)};
+  var isProd=function(a){return /\/products\/?$/.test(a.getAttribute('href')||'')};
+  function run(){
+    var hd=document.querySelector('header'); if(!hd) return;
+    /* drawer */
+    var dl=hd.querySelectorAll('dialog a'), dp=null, ds=[];
+    for(var i=0;i<dl.length;i++){ if(isProd(dl[i])&&!dp) dp=dl[i]; if(isSvc(dl[i])) ds.push(dl[i]); }
+    if(dp){
+      if(!ds.length){ var c=dp.cloneNode(true); c.setAttribute('href',HREF); var ic=c.querySelector('i.jh-mi'); if(ic) ic.innerHTML=ICO; c.lastChild.nodeType===3?c.lastChild.textContent=' '+LBL+' ':c.appendChild(document.createTextNode(LBL)); c.setAttribute('data-jsvc','1'); dp.parentNode.insertBefore(c,dp.nextSibling); }
+      else ds.forEach(function(a){ if(!a.querySelector('i.jh-mi')){ var i2=document.createElement('i'); i2.className='jh-mi ln'; i2.setAttribute('aria-hidden','true'); i2.innerHTML=ICO; a.insertBefore(i2,a.firstChild); a.classList.add('jh-mi-a'); } a.setAttribute('href',HREF); });
+    }
+    /* desktop nav */
+    var nl=hd.querySelectorAll('nav li > a'), np=null, has=false;
+    for(var j=0;j<nl.length;j++){ if(isProd(nl[j])&&!np) np=nl[j]; if(isSvc(nl[j])){has=true; nl[j].setAttribute('href',HREF);} }
+    if(np&&!has){ var li=np.parentNode.cloneNode(true), a2=li.querySelector('a'); a2.setAttribute('href',HREF); a2.textContent=LBL; li.setAttribute('data-jsvc','1'); np.parentNode.parentNode.insertBefore(li,np.parentNode.nextSibling); }
+  }
+  run(); setTimeout(run,800); setTimeout(run,2500);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run);
+})();
