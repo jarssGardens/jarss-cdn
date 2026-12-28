@@ -336,11 +336,11 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       window.ttq.track(ev, p, oid ? { event_id: ev + "_" + oid } : undefined);
     } catch (e) {}
   }
-  var MAP = { addToCartEvent: "AddToCart", startCheckoutEvent: "InitiateCheckout", purchaseEvent: "CompletePayment" };
+  var MAP = { zidAddCartEventTracking: "AddToCart", zidInitiateCheckoutEventTracking: "InitiateCheckout", zidPurchaseEventTracking: "CompletePayment" };
   function wrap() {
     Object.keys(MAP).forEach(function (n) {
       var f = window[n]; if (typeof f !== "function" || f.__jtt) return;
-      var w = function (a) { try { send(MAP[n], a); } catch (e) {} return f.apply(this, arguments); };
+      var w = function (win, a) { try { send(MAP[n], a); } catch (e) {} return f.apply(this, arguments); };
       w.__jtt = 1; window[n] = w;
     });
   }
