@@ -396,7 +396,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
 /* v76: luxury promo bar (static, deep green + gold code chip) + dark luxury footer
    BAR_ON=false since v77 (owner preferred the original light bar under the hero). Set true to restore. */
 (function () {
-  var BAR_ON = false;
+  var BAR_ON = false, FOOTER_ON = false; /* v77: owner preferred the original footer too */
   var AR = (document.documentElement.lang || "ar").indexOf("en") !== 0;
   var G = "#0B1711", GR = "#0D3820", AU = "#E2C98F", AU2 = "#B08A45", CR = "#F3EAD3";
   var css =
@@ -432,6 +432,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     "footer#footer .border-t img{background:#fff!important;border-radius:6px!important}" +
     "@media(max-width:767px){footer#footer>.theme-container{padding:48px 22px calc(96px + env(safe-area-inset-bottom))!important}}";
   if (!BAR_ON) css = css.replace(/\.jd67-bar[^}]*}|\.jpb[^}]*}|html\.jfh \.jd67-bar[^}]*}|@media\(max-width:767px\)\{\.jpb[^}]*}[^}]*}[^}]*}[^}]*}/g, "");
+  if (!FOOTER_ON) css = css.replace(/footer#footer[^{]*\{[^}]*\}/g, "").replace(/@media\(max-width:767px\)\{\}/g, "");
   var st = document.createElement("style"); st.id = "jv76"; st.textContent = css; document.head.appendChild(st);
   function bar() {
     var b = document.querySelector(".jd67-bar"); if (!b || b.querySelector(".jpb")) return;
