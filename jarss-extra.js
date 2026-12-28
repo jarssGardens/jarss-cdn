@@ -367,6 +367,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     "html.jfh section.aigc-garses-hero h1,html.jfh section.aigc-garses-hero h2{text-shadow:0 2px 24px rgba(0,0,0,.28)}" +
     "html.jfh section.aigc-garses-hero p{text-shadow:0 1px 14px rgba(0,0,0,.3)}" +
     "html.jfh.jfh-s body>div.sticky.top-0.z-50{background:linear-gradient(180deg,rgba(247,250,244,.72),rgba(247,250,244,0))!important}" +
+    "@media(max-width:767px){html.jfh section.aigc-garses-hero{height:100vh!important;height:100lvh!important}html.jfh,html.jfh body{background-color:#1d3a24!important}html.jfh body>div.sticky.top-0.z-50{padding-top:env(safe-area-inset-top)}}" +
     "@media(max-width:767px){html.jfh body>div.sticky.top-0.z-50 header>nav,html.jfh body>div.sticky.top-0.z-50 header .theme-container{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-radius:22px;box-shadow:0 10px 30px -18px rgba(9,38,21,.45)}html.jfh section.aigc-garses-hero{min-height:600px!important;align-items:flex-end!important}html.jfh .aigc-garses-hero__inner{padding-bottom:calc(104px + env(safe-area-inset-bottom))}html.jfh section.aigc-garses-hero img{object-position:center 35%!important}" +
     "html.jfh .aigc-garses-hero__overlay,html.jfh[dir=ltr] .aigc-garses-hero__overlay{background:linear-gradient(180deg,rgba(9,38,21,.3) 0%,rgba(9,38,21,0) 22%),linear-gradient(0deg,rgba(9,38,21,.72) 0%,rgba(9,38,21,.38) 34%,rgba(9,38,21,0) 58%)!important}}";
   var st = document.createElement("style"); st.id = "jfh-css"; st.textContent = css; document.head.appendChild(st);
@@ -376,6 +377,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     var first = h && h.closest(".aigc-section");
     var ok = home() && h && first && first === document.querySelector("main#main>.aigc-section");
     document.documentElement.classList.toggle("jfh", !!ok);
+    if (ok && !document.getElementById("jfh-tc")) { var m = document.createElement("meta"); m.name = "theme-color"; m.id = "jfh-tc"; m.content = "#1d3a24"; document.head.appendChild(m); }
     if (ok) {
       var bar = document.querySelector("body>div.sticky.top-0.z-50");
       var pad = bar ? Math.round(bar.getBoundingClientRect().height) : 140;
