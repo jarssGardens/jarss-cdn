@@ -507,3 +507,62 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   run(); setTimeout(run,800); setTimeout(run,2500);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run);
 })();
+
+/* v80: مساعد جارسس — chat widget (off until ASSIST_URL is set) */
+(function(){
+  var ASSIST_URL = ""; /* رابط Cloudflare Worker بعد النشر */
+  if (!ASSIST_URL || window.__jasst) return; window.__jasst = 1;
+  var EN = /^\/en(-[a-z]{2})?(\/|$)/.test(location.pathname);
+  var L = function(a,e){return EN?e:a};
+  var K = 'jasst_v1', hist = [];
+  try { hist = JSON.parse(sessionStorage.getItem(K) || '[]'); } catch(e) {}
+  var css = '#jas-b{position:fixed;z-index:60;bottom:calc(150px + env(safe-area-inset-bottom));left:16px;height:52px;padding:0 18px 0 14px;border-radius:26px;border:1px solid rgba(176,138,69,.55);background:#0D3820;color:#F3F5EE;font:600 14px "IBM Plex Sans Arabic",system-ui;display:flex;align-items:center;gap:8px;box-shadow:0 10px 28px -12px rgba(13,56,32,.55);cursor:pointer}'
+  + '#jas-b svg{width:20px;height:20px;stroke:#D9B872;fill:none;stroke-width:1.7}'
+  + '@media(min-width:768px){#jas-b{bottom:96px;left:24px}}'
+  + '#jas-p{position:fixed;z-index:61;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;height:min(640px,82svh);background:#F7F8F3;border-radius:22px;border:1px solid rgba(13,56,32,.12);box-shadow:0 24px 60px -24px rgba(13,56,32,.5);display:none;flex-direction:column;overflow:hidden;font-family:"IBM Plex Sans Arabic",system-ui;direction:' + (EN?'ltr':'rtl') + '}'
+  + '@media(min-width:768px){#jas-p{inset:auto auto 24px 24px;width:400px}}'
+  + '#jas-p.on{display:flex}#jas-h{background:#0D3820;color:#F3F5EE;padding:14px 16px;display:flex;align-items:center;gap:10px}'
+  + '#jas-h b{font-size:15px;font-weight:600}#jas-h small{display:block;color:#D9B872;font-size:12px;font-weight:400}#jas-x{margin-inline-start:auto;background:none;border:0;color:#F3F5EE;font-size:22px;cursor:pointer;width:36px;height:36px}'
+  + '#jas-m{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}'
+  + '.jas-q,.jas-a{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-wrap:break-word}'
+  + '.jas-q{align-self:flex-end;background:#0D3820;color:#fff;border-end-end-radius:4px}.jas-a{align-self:flex-start;background:#fff;color:#16261b;border:1px solid rgba(13,56,32,.08);border-end-start-radius:4px}'
+  + '.jas-a a{color:#0D3820;font-weight:600}.jas-c{display:flex;gap:8px;overflow-x:auto;padding:2px 0}.jas-c a{flex:0 0 150px;background:#fff;border:1px solid rgba(176,138,69,.35);border-radius:14px;padding:10px;text-decoration:none;color:#16261b;font-size:13px}'
+  + '.jas-c a span{display:block;color:#9a7436;font-weight:600;margin-top:4px}.jas-w{align-self:flex-start;background:#1f8f4e;color:#fff;border-radius:22px;padding:10px 16px;text-decoration:none;font-size:14px;font-weight:600}'
+  + '.jas-s{display:flex;flex-wrap:wrap;gap:6px}.jas-s button{background:#fff;border:1px solid rgba(13,56,32,.15);border-radius:18px;padding:7px 12px;font:13px "IBM Plex Sans Arabic";color:#0D3820;cursor:pointer}'
+  + '#jas-f{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(13,56,32,.08);background:#fff}#jas-i{flex:1;border:1px solid rgba(13,56,32,.18);border-radius:22px;padding:10px 14px;font:15px "IBM Plex Sans Arabic";outline:none}'
+  + '#jas-i:focus{border-color:#B08A45}#jas-go{width:44px;height:44px;border-radius:50%;border:0;background:#0D3820;color:#D9B872;font-size:18px;cursor:pointer}'
+  + '.jas-dot{align-self:flex-start;color:#6b7a6f;font-size:13px}#jas-n{font-size:11px;color:#6b7a6f;text-align:center;padding:0 10px 8px;background:#fff}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  var b = document.createElement('button'); b.id = 'jas-b'; b.type = 'button'; b.setAttribute('aria-label', L('اسأل مساعد جارسس','Ask JARSS assistant'));
+  b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21c0-5 0-9 7-13-1 7-3 11-7 13Z"/><path d="M12 21c0-4-1-7-6-9 0 5 2 8 6 9Z"/></svg>' + L('اسأل جارسس','Ask JARSS');
+  var p = document.createElement('div'); p.id = 'jas-p'; p.setAttribute('role','dialog'); p.setAttribute('aria-label', L('مساعد جارسس','JARSS assistant'));
+  p.innerHTML = '<div id="jas-h"><div><b>' + L('مساعد جارسس','JARSS Assistant') + '</b><small>' + L('خبير النباتات والحدائق','Plants & garden expert') + '</small></div><button id="jas-x" type="button" aria-label="' + L('إغلاق','Close') + '">×</button></div><div id="jas-m" aria-live="polite"></div><form id="jas-f"><input id="jas-i" autocomplete="off" maxlength="600" placeholder="' + L('اكتب سؤالك…','Type your question…') + '"><button id="jas-go" type="submit" aria-label="' + L('إرسال','Send') + '">' + (EN?'→':'←') + '</button></form><div id="jas-n">' + L('مساعد آلي، للتأكيد تواصل معنا واتساب 0555680472','Automated assistant. To confirm, WhatsApp 0555680472') + '</div>';
+  document.body.appendChild(b); document.body.appendChild(p);
+  var m = p.querySelector('#jas-m'), f = p.querySelector('#jas-f'), inp = p.querySelector('#jas-i'), busy = false;
+  var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var link = function(s){return esc(s).replace(/(https:\/\/jarss\.sa\/[^\s)]*|\/(pages|products|categories)\/[\w\-\/%]+)/g,function(u){return '<a href="'+u+'">'+(u.length>40?L('افتح الرابط','Open link'):u)+'</a>'})};
+  function add(role, text, cards, lead){
+    var d = document.createElement('div'); d.className = role==='user'?'jas-q':'jas-a'; d.innerHTML = role==='user'?esc(text):link(text); m.appendChild(d);
+    if (cards && cards.length){ var c = document.createElement('div'); c.className='jas-c'; c.innerHTML = cards.map(function(x){return '<a href="'+esc(x.url)+'">'+esc(x.name)+'<span>'+esc(x.price||'')+'</span></a>'}).join(''); m.appendChild(c); }
+    if (lead){ var w = document.createElement('a'); w.className='jas-w'; w.href=lead; w.target='_blank'; w.rel='noopener'; w.textContent=L('أرسل الطلب على واتساب','Send request on WhatsApp'); m.appendChild(w); }
+    m.scrollTop = m.scrollHeight;
+  }
+  function welcome(){
+    add('assistant', L('هلا فيك، أنا مساعد جارسس. أقدر أساعدك تختار نبتة تناسب مكانك، أو أجاوبك عن العناية والري، أو أرتب لك طلب تنسيق ومعاينة.','Hi, I am the JARSS assistant. I can help you pick a plant, answer care questions, or arrange a landscaping visit.'));
+    var s = document.createElement('div'); s.className='jas-s';
+    [L('نبتة داخلية تتحمل الظل','Indoor plant for low light'),L('أبي أنسق حوش بيتي','Landscape my courtyard'),L('كيف أعتني بالزيتون في الرياض؟','Olive tree care in Riyadh'),L('كم الشحن؟','Shipping cost?')].forEach(function(t){var x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=function(){s.remove();send(t)};s.appendChild(x)});
+    m.appendChild(s);
+  }
+  function send(text){
+    if (busy || !text.trim()) return; busy = true;
+    hist.push({role:'user',content:text.trim()}); add('user', text.trim());
+    var dot = document.createElement('div'); dot.className='jas-dot'; dot.textContent=L('يكتب…','Typing…'); m.appendChild(dot); m.scrollTop=m.scrollHeight;
+    fetch(ASSIST_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-16)})})
+      .then(function(r){return r.json()}).then(function(o){dot.remove(); var t=o.reply||L('تواصل معنا واتساب 0555680472','WhatsApp 0555680472'); hist.push({role:'assistant',content:t}); add('assistant',t,o.cards,o.lead); try{sessionStorage.setItem(K,JSON.stringify(hist.slice(-16)))}catch(e){}})
+      .catch(function(){dot.remove(); add('assistant',L('صار خلل في الاتصال. تواصل معنا واتساب 0555680472.','Connection issue. WhatsApp 0555680472.'))})
+      .then(function(){busy=false});
+  }
+  b.onclick = function(){ p.classList.add('on'); b.style.display='none'; if(!m.childNodes.length){ if(hist.length) hist.forEach(function(h){add(h.role,h.content)}); else welcome(); } setTimeout(function(){inp.focus()},50); };
+  p.querySelector('#jas-x').onclick = function(){ p.classList.remove('on'); b.style.display=''; };
+  f.onsubmit = function(e){ e.preventDefault(); var t=inp.value; inp.value=''; send(t); };
+})();
