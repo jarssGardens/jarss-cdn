@@ -6,7 +6,7 @@ if(!document.getElementById('jx-v59')){var st=document.createElement('style');st
 '.aigc-garses-hero img{object-fit:cover!important;object-position:center 38%!important}'+
 '.aigc-garses-hero__overlay{opacity:1!important;background:linear-gradient(270deg,rgba(9,38,21,.88) 0%,rgba(9,38,21,.6) 42%,rgba(9,38,21,.12) 85%)!important}'+
 '@media(max-width:767px){.aigc-garses-hero img{object-position:center 30%!important}.aigc-garses-hero__overlay{background:linear-gradient(0deg,rgba(9,38,21,.92) 0%,rgba(9,38,21,.55) 55%,rgba(9,38,21,.1) 100%)!important}}'+
-'html body section.aigc-garses-hero a.aigc-garses-hero__btn.aigc-garses-hero__btn--primary{background:#E2C98F!important;background-color:#E2C98F!important;color:#0D3820!important;border-color:#E2C98F!important}'+
+'html body section.aigc-garses-hero a.aigc-garses-hero__btn.aigc-garses-hero__btn--primary{background:#DCF082!important;background-color:#DCF082!important;color:#0D3820!important;border-color:#DCF082!important}'+
 'html body section.aigc-garses-hero a.aigc-garses-hero__btn.aigc-garses-hero__btn--primary:hover{background-color:#D8BE86!important}'+
 'html body button.btn.btn-outlined{color:#E2C98F!important;border-color:#E2C98F!important}'+
 '.jh-mi,.jh-mi svg,.jh-mi path,.jh-mi rect{color:#B08A45!important}'+
