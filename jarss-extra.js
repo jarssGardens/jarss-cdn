@@ -566,3 +566,21 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   p.querySelector('#jas-x').onclick = function(){ p.classList.remove('on'); b.style.display=''; };
   f.onsubmit = function(e){ e.preventDefault(); var t=inp.value; inp.value=''; send(t); };
 })();
+
+/* v81: footer text fixes (hamza + Arabic copyright) */
+(function(){
+  var EN = /^\/en(\/|$)/.test(location.pathname);
+  var MAP = {'الشروط والاحكام':'الشروط والأحكام','سياسة الاستبدال والارجاع':'سياسة الاستبدال والإرجاع'};
+  function fix(){
+    var ft = document.querySelector('footer'); if (!ft) return;
+    var w = document.createTreeWalker(ft, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.nodeValue.trim();
+      if (MAP[t]) n.nodeValue = n.nodeValue.replace(t, MAP[t]);
+      else if (!EN && /All Rights Reserved/i.test(t)) n.nodeValue = '© ' + new Date().getFullYear() + ' حدائق جارسس. جميع الحقوق محفوظة.';
+      else if (EN && /^©\s*JARSS Gardens\. All Rights Reserved$/i.test(t)) n.nodeValue = '© ' + new Date().getFullYear() + ' JARSS Gardens. All rights reserved.';
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+  setTimeout(fix, 1500);
+})();
