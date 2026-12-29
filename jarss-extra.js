@@ -578,7 +578,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       var t = n.nodeValue.trim();
       if (MAP[t]) n.nodeValue = n.nodeValue.replace(t, MAP[t]);
       else if (!EN && /All Rights Reserved/i.test(t)) n.nodeValue = '© ' + new Date().getFullYear() + ' حدائق جارسس. جميع الحقوق محفوظة.';
-      else if (EN && /^©\s*JARSS Gardens\. All Rights Reserved$/i.test(t)) n.nodeValue = '© ' + new Date().getFullYear() + ' JARSS Gardens. All rights reserved.';
+      else if (EN && /rights reserved/i.test(t)) n.nodeValue = '© ' + new Date().getFullYear() + ' JARSS Gardens. All rights reserved.';
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
