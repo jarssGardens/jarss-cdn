@@ -569,7 +569,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
 
 /* v81: footer text fixes (hamza + Arabic copyright) */
 (function(){
-  var EN = /^\/en(\/|$)/.test(location.pathname);
+  var EN = /^\/en(-[a-z]{2})?(\/|$)/i.test(location.pathname) || /^en/i.test(document.documentElement.lang||'');
   var MAP = {'الشروط والاحكام':'الشروط والأحكام','سياسة الاستبدال والارجاع':'سياسة الاستبدال والإرجاع'};
   function fix(){
     var ft = document.querySelector('footer'); if (!ft) return;
@@ -587,8 +587,8 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
 
 /* v82: faster reveals, blog button spacing, hero B2B button, footer phone, hide out-of-stock on home */
 (function(){
-  var EN = /^\/en(\/|$)/.test(location.pathname);
-  var HOME = /^\/(en\/?)?$/.test(location.pathname);
+  var EN = /^\/en(-[a-z]{2})?(\/|$)/i.test(location.pathname) || /^en/i.test(document.documentElement.lang||'');
+  var HOME = /^\/((ar|en)(-[a-z]{2})?\/?)?$/i.test(location.pathname);
   if (!document.getElementById('jx-v82')) {
     var st = document.createElement('style'); st.id = 'jx-v82';
     st.textContent =
@@ -602,7 +602,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       var b = document.querySelector('.aigc-garses-hero__btn--secondary');
       if (b && !b.getAttribute('data-jx82')) {
         b.setAttribute('data-jx82', '1');
-        b.href = (EN ? '/en' : '') + '/pages/business-services';
+        var LP = (location.pathname.match(/^\/((ar|en)(-[a-z]{2})?)(\/|$)/i)||[])[1]; b.href = (LP ? '/' + LP : '') + '/pages/business-services';
         var tn = null, w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, null), n;
         while ((n = w.nextNode())) if (n.nodeValue.trim()) { tn = n; break; }
         if (tn) tn.nodeValue = EN ? 'Business & Projects' : 'خدمات الشركات';
