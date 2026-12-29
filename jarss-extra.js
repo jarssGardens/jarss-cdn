@@ -594,7 +594,7 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
     st.textContent =
       '.jh-js .jh-rv{transform:translateY(12px)!important;transition-duration:.45s!important;transition-delay:0s!important}' +
       '#jbg-hb.jd65-js .jbg-c{transform:translateY(12px)!important;transition-duration:.45s!important}' +
-      '@media (max-width:767px){#jbg-hb .jbg-ft{padding-bottom:34px}}';
+      '@media (max-width:767px){#jbg-hb .jbg-ft{padding-bottom:34px}.aigc-garses-hero__actions{display:flex!important;gap:10px!important;flex-wrap:nowrap!important}.aigc-garses-hero__actions .aigc-garses-hero__btn{flex:1 1 0!important;min-width:0!important;justify-content:center!important;padding-left:10px!important;padding-right:10px!important;white-space:nowrap!important;font-size:15px!important}}';
     document.head.appendChild(st);
   }
   function run(){
