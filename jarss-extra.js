@@ -609,12 +609,8 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
       }
       [].forEach.call(document.querySelectorAll('.badge'), function (bd) {
         if (!/غير متوفر|Out of stock|Sold out/i.test(bd.textContent)) return;
-        var c = bd;
-        for (var i = 0; i < 10 && c && c.parentElement; i++) {
-          if (c.parentElement.querySelectorAll('a[href*="/products/"]').length > c.querySelectorAll('a[href*="/products/"]').length) break;
-          c = c.parentElement;
-        }
-        if (c && c.querySelector('a[href*="/products/"]')) c.style.display = 'none';
+        var a = bd.closest('a'), c = a && a.parentElement;
+        if (c && c.parentElement && c.parentElement.children.length > 1) c.style.display = 'none';
       });
     }
     [].forEach.call(document.querySelectorAll('footer a[href^="tel:"]'), function (a) {
