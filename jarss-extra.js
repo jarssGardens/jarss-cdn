@@ -456,14 +456,14 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
 /* v77: original-style light promo strip placed under the home hero (Zid announcement bar turned off) */
 (function () {
   var EN = (document.documentElement.lang || "").indexOf("en") === 0;
-  var TXT = EN ? "Order 199 SAR or more and use code (JARSS)" : "اطلب بـ 199 ريال أو أكثر واستخدم كود (JARSS)";
+  var TXT = EN ? "Spend SAR 199+ and get your SAR 40 delivery fee off with code JARSS" : "اطلب بـ 199 ريال أو أكثر ونخصم لك رسوم التوصيل 40 ريال بكود JARSS";
   var css =
     "#jpb2{position:relative;margin:18px clamp(12px,2vw,24px) 0;border-radius:16px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;" +
     "background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.92) 40%,rgba(255,255,255,.92) 60%,rgba(255,255,255,.55));border:1px solid rgba(19,80,41,.10);box-shadow:0 12px 30px -22px rgba(13,56,32,.45);display:flex;align-items:center;height:56px}" +
     "#jpb2 .tg{flex:none;width:46px;height:100%;display:flex;align-items:center;justify-content:center;background:#D7F10B;color:#135029}" +
     "#jpb2 .tg svg{width:20px;height:20px}" +
     "#jpb2 .vw{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}" +
-    "#jpb2 .tr{display:inline-flex;white-space:nowrap;animation:jpb2 26s linear infinite}" +
+    "#jpb2 .tr{display:inline-flex;white-space:nowrap;animation:jpb2 36s linear infinite}" +
     "#jpb2 .tr span{padding:0 44px;font-size:14px;font-weight:700;color:#135029}" +
     "[dir=rtl] #jpb2 .tr{animation-name:jpb2r}" +
     "@keyframes jpb2{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes jpb2r{from{transform:translateX(0)}to{transform:translateX(50%)}}" +
