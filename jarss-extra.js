@@ -584,3 +584,43 @@ fix();var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv)},500);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
   setTimeout(fix, 1500);
 })();
+
+/* v82: faster reveals, blog button spacing, hero B2B button, footer phone, hide out-of-stock on home */
+(function(){
+  var EN = /^\/en(\/|$)/.test(location.pathname);
+  var HOME = /^\/(en\/?)?$/.test(location.pathname);
+  if (!document.getElementById('jx-v82')) {
+    var st = document.createElement('style'); st.id = 'jx-v82';
+    st.textContent =
+      '.jh-js .jh-rv{transform:translateY(12px)!important;transition-duration:.45s!important;transition-delay:0s!important}' +
+      '#jbg-hb.jd65-js .jbg-c{transform:translateY(12px)!important;transition-duration:.45s!important}' +
+      '@media (max-width:767px){#jbg-hb .jbg-ft{padding-bottom:34px}}';
+    document.head.appendChild(st);
+  }
+  function run(){
+    if (HOME) {
+      var b = document.querySelector('.aigc-garses-hero__btn--secondary');
+      if (b && !b.getAttribute('data-jx82')) {
+        b.setAttribute('data-jx82', '1');
+        b.href = (EN ? '/en' : '') + '/pages/business-services';
+        var tn = null, w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, null), n;
+        while ((n = w.nextNode())) if (n.nodeValue.trim()) { tn = n; break; }
+        if (tn) tn.nodeValue = EN ? 'Business & Projects' : 'خدمات الشركات';
+      }
+      [].forEach.call(document.querySelectorAll('.badge'), function (bd) {
+        if (!/غير متوفر|Out of stock|Sold out/i.test(bd.textContent)) return;
+        var c = bd;
+        for (var i = 0; i < 10 && c && c.parentElement; i++) {
+          if (c.parentElement.querySelectorAll('a[href*="/products/"]').length > c.querySelectorAll('a[href*="/products/"]').length) break;
+          c = c.parentElement;
+        }
+        if (c && c.querySelector('a[href*="/products/"]')) c.style.display = 'none';
+      });
+    }
+    [].forEach.call(document.querySelectorAll('footer a[href^="tel:"]'), function (a) {
+      if (/\+966555680472/.test(a.textContent)) a.textContent = '0555680472';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  setTimeout(run, 1500); setTimeout(run, 4000);
+})();
